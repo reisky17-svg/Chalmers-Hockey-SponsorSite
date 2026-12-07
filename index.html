@@ -52,6 +52,7 @@ section{padding:var(--section-pad) 1.4rem}
 <link rel="stylesheet" href="main.css">
 <link rel="preload" href="refinements.css?v=6" as="style">
 <link rel="stylesheet" href="refinements.css?v=6">
+<link rel="stylesheet" href="kit-zones.css?v=1">
 
 <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
 <meta property="og:type" content="website">
@@ -179,133 +180,99 @@ Vi spelar i SUHL, en av Sveriges snabbast växande ligor — och det här är ba
 </section>
 
 <!-- =============== MATCHSTÄLLET =============== -->
-<section class="jersey-section" id="paket" style="padding-bottom: calc(var(--section-pad) / 2)">
+<section class="kit-section" id="paket">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Lediga platser 26/27</span>
+      <span class="eyebrow">Matchstället 26/27</span>
       <h2>Här syns ni på matchstället.</h2>
-      <p>Klicka på en bokstavszon för pris och detaljer. Gröna zoner är lediga, röda är bokade t.o.m. 2027 — väntelista möjlig.</p>
+      <p>Tio reklamplatser på tröja, byxor och hjälm. Lediga platser är markerade med streckad ram, bokade visar partnern som har platsen i dag.</p>
     </div>
 
-    <div class="jersey-stage" data-jersey-style="photo">
-      <!-- Vänster: real-photo mockup med interaktiva hotspots -->
-      <div class="jersey-col">
-
-        <div class="jersey-toggle reveal" role="group" aria-label="Visa mockup">
-          <button type="button" class="active" data-view="front" aria-pressed="true">Tröja fram</button>
-          <button type="button" data-view="back" aria-pressed="false">Tröja bak</button>
-          <button type="button" data-view="pants-front" aria-pressed="false">Byxor fram</button>
-          <button type="button" data-view="pants-back" aria-pressed="false">Byxor bak</button>
-          <button type="button" data-view="helmet" aria-pressed="false">Hjälm</button>
+    <div class="kit-layout">
+      <div class="kit-viewer reveal">
+        <div class="kit-tabs" role="tablist" aria-label="Välj vy">
+          <button type="button" role="tab" class="is-active" aria-selected="true" data-kit-view="front">Tröja fram</button>
+          <button type="button" role="tab" aria-selected="false" data-kit-view="back">Tröja bak</button>
+          <button type="button" role="tab" aria-selected="false" data-kit-view="pants-front">Byxor fram</button>
+          <button type="button" role="tab" aria-selected="false" data-kit-view="pants-back">Byxor bak</button>
+          <button type="button" role="tab" aria-selected="false" data-kit-view="helmet">Hjälm</button>
         </div>
 
-        <!-- === TRÖJA FRAM (foto) === -->
-        <div class="jersey-photo-mockup reveal active" data-mockup="front" aria-label="Matchtröja framifrån med sponsorzoner">
-          <div class="jersey-photo-frame">
-            <img class="jersey-photo" src="assets/mockups/ny-jersey-front-clean.png" alt="Matchtröja framifrån" width="1920" height="1823" loading="lazy" decoding="async">
-            <div class="hotspot-layer">
-              <button class="hotspot free" data-pos="pos_X" style="left:32%;top:20%" aria-label="Zon X vänster axel — ledig"><span>X</span></button>
-              <button class="hotspot free" data-pos="pos_X" style="left:70%;top:20%" aria-label="Zon X höger axel — ledig"><span>X</span></button>
-              <button class="hotspot taken" data-pos="pos_E" style="left:39%;top:28%" aria-label="Zon E vänster bröst — bokad av Joluca"><span>E</span></button>
-              <button class="hotspot taken" data-pos="pos_F" style="left:50.5%;top:28.5%" aria-label="Zon F bröst centralt — bokad av Sejfa"><span>F</span></button>
-              <button class="hotspot taken" data-pos="pos_E" style="left:61%;top:28%" aria-label="Zon E höger bröst — bokad av Joluca"><span>E</span></button>
-              <button class="hotspot free" data-pos="pos_H" style="left:21%;top:36%" aria-label="Zon H vänster arm — ledig"><span>H</span></button>
-              <button class="hotspot free" data-pos="pos_H" style="left:79%;top:36%" aria-label="Zon H höger arm — ledig"><span>H</span></button>
-              <button class="hotspot free" data-pos="pos_C" style="left:50.5%;top:87.5%" aria-label="Zon C nederkant — ledig"><span>C</span></button>
-            </div>
-          </div>
-          <div class="jersey-mockup-label"><span class="lbl-num">01</span> Matchtröja · framifrån</div>
-        </div>
+        <div class="kit-stage">
+          <!-- Tröja fram -->
+          <figure class="kit-view is-active" data-kit-view="front" style="--ar: 1920 / 1823">
+            <img src="assets/mockups/ny-jersey-front-clean.png" alt="Matchtröjan framifrån" width="1920" height="1823" loading="lazy" decoding="async">
+            <button type="button" class="kit-zone is-free" data-pos="pos_X" style="left:27%;top:17.5%;width:11%;height:6%" aria-label="Axlar, ledig, 8 000 kr per säsong"></button>
+            <button type="button" class="kit-zone is-free" data-pos="pos_X" style="left:63%;top:17.5%;width:11%;height:6%" aria-label="Axlar, ledig, 8 000 kr per säsong"></button>
+            <button type="button" class="kit-zone is-taken" data-pos="pos_E" style="left:34%;top:25.5%;width:10%;height:5%" aria-label="Axlar fram, Joluca"><img src="assets/logos/joluca.png" alt=""></button>
+            <button type="button" class="kit-zone is-taken" data-pos="pos_F" style="left:45%;top:25.5%;width:11%;height:5%" aria-label="Bröst, sejfa"><img src="assets/logos/Sejfa.png" alt=""></button>
+            <button type="button" class="kit-zone is-taken" data-pos="pos_E" style="left:57%;top:25.5%;width:10%;height:5%" aria-label="Axlar fram, Joluca"><img src="assets/logos/joluca.png" alt=""></button>
+            <button type="button" class="kit-zone is-free" data-pos="pos_H" style="left:15%;top:33%;width:11%;height:6%" aria-label="Armar, ledig, 8 000 kr per säsong"></button>
+            <button type="button" class="kit-zone is-free" data-pos="pos_H" style="left:75%;top:33%;width:11%;height:6%" aria-label="Armar, ledig, 8 000 kr per säsong"></button>
+            <button type="button" class="kit-zone is-free" data-pos="pos_C" style="left:41%;top:84%;width:19%;height:7%" aria-label="Mage, ledig, 10 000 kr per säsong"></button>
+          </figure>
 
-        <!-- === TRÖJA BAK (foto) === -->
-        <div class="jersey-photo-mockup reveal" data-mockup="back" hidden aria-label="Matchtröja bakifrån med sponsorzoner">
-          <div class="jersey-photo-frame">
-            <img class="jersey-photo" src="assets/mockups/ny-jersey-back-zones.png" alt="Matchtröja bakifrån" width="2138" height="2016" loading="lazy" decoding="async">
-            <div class="hotspot-layer">
-              <button class="hotspot taken" data-pos="pos_D" style="left:50%;top:28%" aria-label="Zon D rygg — bokad av Sano Marin"><span>D</span></button>
-            </div>
-          </div>
-          <div class="jersey-mockup-label"><span class="lbl-num">02</span> Matchtröja · bakifrån</div>
-        </div>
+          <!-- Tröja bak -->
+          <figure class="kit-view" data-kit-view="back" style="--ar: 2138 / 2016" hidden>
+            <img src="assets/mockups/ny-jersey-back-zones.png" alt="Matchtröjan bakifrån" width="2138" height="2016" loading="lazy" decoding="async">
+            <button type="button" class="kit-zone is-taken" data-pos="pos_D" style="left:38%;top:20%;width:24%;height:7%" aria-label="Rygg, Sano Marin"><img src="assets/logos/sano.png" alt=""></button>
+          </figure>
 
-        <!-- === BYXOR FRAM === -->
-        <div class="jersey-photo-mockup reveal" data-mockup="pants-front" hidden aria-label="Matchbyxor framifrån med sponsorzoner">
-          <div class="jersey-photo-frame">
-            <img class="jersey-photo" src="assets/mockups/ny-pants-front-clean.png" alt="Matchbyxor framifrån" width="2112" height="1762" loading="lazy" decoding="async">
-            <div class="hotspot-layer">
-              <button class="hotspot taken pants-zone" data-pos="pos_A" style="left:33%;top:70%" aria-label="Zon A vänster lår — bokad av Löfbergs"><span>A</span></button>
-              <button class="hotspot taken pants-zone" data-pos="pos_A" style="left:67%;top:70%" aria-label="Zon A höger lår — bokad av Löfbergs"><span>A</span></button>
-            </div>
-          </div>
-          <div class="jersey-mockup-label"><span class="lbl-num">03</span> Matchbyxor · framifrån</div>
-        </div>
+          <!-- Byxor fram -->
+          <figure class="kit-view" data-kit-view="pants-front" style="--ar: 2112 / 1762" hidden>
+            <img src="assets/mockups/ny-pants-front-clean.png" alt="Matchbyxorna framifrån" width="2112" height="1762" loading="lazy" decoding="async">
+            <button type="button" class="kit-zone is-taken" data-pos="pos_A" style="left:26%;top:66%;width:14%;height:7%" aria-label="Byxor fram, Löfbergs"><img src="assets/logos/lofbergs-cropped.png" alt=""></button>
+            <button type="button" class="kit-zone is-taken" data-pos="pos_A" style="left:60%;top:66%;width:14%;height:7%" aria-label="Byxor fram, Löfbergs"><img src="assets/logos/lofbergs-cropped.png" alt=""></button>
+          </figure>
 
-        <!-- === BYXOR BAK === -->
-        <div class="jersey-photo-mockup reveal" data-mockup="pants-back" hidden aria-label="Matchbyxor bakifrån med sponsorzoner">
-          <div class="jersey-photo-frame">
-            <img class="jersey-photo" src="assets/mockups/ny-pants-back-clean.png" alt="Matchbyxor bakifrån" width="2112" height="1779" loading="lazy" decoding="async">
-            <div class="hotspot-layer">
-              <button class="hotspot free pants-zone" data-pos="pos_B" style="left:33%;top:70%" aria-label="Zon B vänster baksida lår — ledig"><span>B</span></button>
-              <button class="hotspot free pants-zone" data-pos="pos_B" style="left:67%;top:70%" aria-label="Zon B höger baksida lår — ledig"><span>B</span></button>
-            </div>
-          </div>
-          <div class="jersey-mockup-label"><span class="lbl-num">04</span> Matchbyxor · bakifrån</div>
-        </div>
+          <!-- Byxor bak -->
+          <figure class="kit-view" data-kit-view="pants-back" style="--ar: 2112 / 1779" hidden>
+            <img src="assets/mockups/ny-pants-back-clean.png" alt="Matchbyxorna bakifrån" width="2112" height="1779" loading="lazy" decoding="async">
+            <button type="button" class="kit-zone is-free" data-pos="pos_B" style="left:26%;top:66%;width:14%;height:7%" aria-label="Byxor bak, ledig, 10 000 kr per säsong"></button>
+            <button type="button" class="kit-zone is-free" data-pos="pos_B" style="left:60%;top:66%;width:14%;height:7%" aria-label="Byxor bak, ledig, 10 000 kr per säsong"></button>
+          </figure>
 
-        <!-- === HJÄLM === -->
-        <div class="jersey-photo-mockup reveal" data-mockup="helmet" hidden aria-label="Hjälm med sponsorzoner">
-          <div class="jersey-photo-frame">
-            <img class="jersey-photo" src="assets/mockups/ny-hjalm-clean.png" alt="Hjälm" width="1920" height="1080" loading="lazy" decoding="async">
-            <div class="hotspot-layer">
-              <button class="hotspot taken" data-pos="pos_Panna" style="left:50%;top:32%" aria-label="Zon I Hjälm panna — bokad av SUHL"><span>I</span></button>
-              <button class="hotspot taken" data-pos="pos_Sida" style="left:30%;top:19%" aria-label="Zon J Hjälm sida — bokad av Horda Stans AB"><span>J</span></button>
-              <button class="hotspot taken" data-pos="pos_Sida" style="left:70%;top:19%" aria-label="Zon J Hjälm sida — bokad av Horda Stans AB"><span>J</span></button>
-            </div>
-          </div>
-          <div class="jersey-mockup-label"><span class="lbl-num">05</span> Hjälm · framifrån</div>
+          <!-- Hjälm -->
+          <figure class="kit-view" data-kit-view="helmet" style="--ar: 1920 / 1080" hidden>
+            <img src="assets/mockups/ny-hjalm-clean.png" alt="Hjälmen framifrån" width="1920" height="1080" loading="lazy" decoding="async">
+            <button type="button" class="kit-zone is-taken" data-pos="pos_Panna" style="left:43%;top:27%;width:14%;height:7%" aria-label="Hjälm panna, SUHL"><img src="assets/logos/suhl-white.png" alt=""></button>
+            <button type="button" class="kit-zone is-taken" data-pos="pos_Sida" style="left:24%;top:16%;width:12%;height:7%" aria-label="Hjälm sida, Horda Stans"><img src="assets/logos/horda-stans.png" alt=""></button>
+            <button type="button" class="kit-zone is-taken" data-pos="pos_Sida" style="left:64%;top:16%;width:12%;height:7%" aria-label="Hjälm sida, Horda Stans"><img src="assets/logos/horda-stans.png" alt=""></button>
+          </figure>
         </div>
-
-        <!-- Mockup-rad: thumbnail strip för aktuell vy -->
-        <div class="mockup-strip" aria-hidden="true">
-          <button class="strip-thumb active" data-view="front"><img src="assets/mockups/ny-jersey-front-clean.png" alt="" width="1920" height="1823" loading="lazy" decoding="async"></button>
-          <button class="strip-thumb" data-view="back"><img src="assets/mockups/ny-jersey-back-zones.png" alt="" width="2138" height="2016" loading="lazy" decoding="async"></button>
-          <button class="strip-thumb" data-view="pants-front"><img src="assets/mockups/ny-pants-front-clean.png" alt="" width="2112" height="1762" loading="lazy" decoding="async"></button>
-          <button class="strip-thumb" data-view="pants-back"><img src="assets/mockups/ny-pants-back-clean.png" alt="" width="2112" height="1779" loading="lazy" decoding="async"></button>
-          <button class="strip-thumb" data-view="helmet"><img src="assets/mockups/ny-hjalm-clean.png" alt="" width="1920" height="1080" loading="lazy" decoding="async"></button>
-        </div>
+        <p class="kit-hint">Tryck på en plats för pris och mer information.</p>
       </div>
 
-      <!-- Höger: legend + intro -->
-      <div class="jersey-aside reveal">
-        <div class="jersey-legend-card">
-          <h3>Så funkar det</h3>
-          <div class="legend-row"><span class="sw free"></span> <strong>Grön</strong>&nbsp;— ledig 26/27, klicka på en bokstav för detaljer</div>
-          <div class="legend-row"><span class="sw taken"></span> <strong>Röd</strong>&nbsp;— bokad t.o.m. 2027 (väntelista möjlig)</div>
-          <p class="legend-note">Lediga zoner pulserar svagt. Klicka på en bokstav (<strong>C, D, E, F, H, X, A, B</strong>) för pris, status och möjlighet att maila oss direkt.</p>
+      <div class="kit-table reveal" role="table" aria-label="Reklamplatser och priser">
+        <div class="kit-row kit-row--head" role="row">
+          <span role="columnheader">Placering</span>
+          <span role="columnheader">Pris / säsong</span>
+          <span role="columnheader">Status</span>
         </div>
 
-        <div class="jersey-legend-card">
-          <h3>Zonöversikt</h3>
-          <ul class="zone-list">
-            <li class="taken zone" data-pos="pos_A" style="cursor: pointer;"><span class="zl-letter">A</span><span class="zl-name">Byxor fram</span><span class="zl-price">15 000 kr</span></li>
-            <li class="free zone" data-pos="pos_B" style="cursor: pointer;"><span class="zl-letter">B</span><span class="zl-name">Byxor bak</span><span class="zl-price">10 000 kr</span></li>
-            <li class="free zone" data-pos="pos_C" style="cursor: pointer;"><span class="zl-letter">C</span><span class="zl-name">Mage</span><span class="zl-price">10 000 kr</span></li>
-            <li class="taken zone" data-pos="pos_D" style="cursor: pointer;"><span class="zl-letter">D</span><span class="zl-name">Rygg</span><span class="zl-price">15 000 kr</span></li>
-            <li class="taken zone" data-pos="pos_E" style="cursor: pointer;"><span class="zl-letter">E</span><span class="zl-name">Axlar fram</span><span class="zl-price">10 000 kr</span></li>
-            <li class="taken zone" data-pos="pos_F" style="cursor: pointer;"><span class="zl-letter">F</span><span class="zl-name">Bröst</span><span class="zl-price">15 000 kr</span></li>
-            <li class="free zone" data-pos="pos_X" style="cursor: pointer;"><span class="zl-letter">X</span><span class="zl-name">Axlar</span><span class="zl-price">8 000 kr</span></li>
-            <li class="free zone" data-pos="pos_H" style="cursor: pointer;"><span class="zl-letter">H</span><span class="zl-name">Armar</span><span class="zl-price">8 000 kr</span></li>
-            <li class="taken zone" data-pos="pos_Panna" style="cursor: pointer;"><span class="zl-letter">I</span><span class="zl-name">Hjälm panna</span><span class="zl-price">10 000 kr</span></li>
-            <li class="taken zone" data-pos="pos_Sida" style="cursor: pointer;"><span class="zl-letter">J</span><span class="zl-name">Hjälm sida</span><span class="zl-price">8 000 kr</span></li>
-          </ul>
+        <div class="kit-group" role="rowgroup">
+          <div class="kit-group-title">Tröja</div>
+          <button type="button" class="kit-row" role="row" data-pos="pos_F" data-kit-view="front"><span class="kit-name">Bröst</span><span class="kit-price">15 000 kr</span><span class="kit-status">sejfa</span></button>
+          <button type="button" class="kit-row" role="row" data-pos="pos_D" data-kit-view="back"><span class="kit-name">Rygg</span><span class="kit-price">15 000 kr</span><span class="kit-status">Sano Marin</span></button>
+          <button type="button" class="kit-row" role="row" data-pos="pos_E" data-kit-view="front"><span class="kit-name">Axlar fram</span><span class="kit-price">10 000 kr</span><span class="kit-status">Joluca</span></button>
+          <button type="button" class="kit-row is-free" role="row" data-pos="pos_C" data-kit-view="front"><span class="kit-name">Mage</span><span class="kit-price">10 000 kr</span><span class="kit-status">Ledig</span></button>
+          <button type="button" class="kit-row is-free" role="row" data-pos="pos_X" data-kit-view="front"><span class="kit-name">Axlar</span><span class="kit-price">8 000 kr</span><span class="kit-status">Ledig</span></button>
+          <button type="button" class="kit-row is-free" role="row" data-pos="pos_H" data-kit-view="front"><span class="kit-name">Armar</span><span class="kit-price">8 000 kr</span><span class="kit-status">Ledig</span></button>
         </div>
 
-        <div class="jersey-legend-card">
-          <h3>Bra att veta</h3>
-          <p style="font-size:0.92rem; color:var(--muted); line-height:1.65">
-            Tröjan bärs 10+ hemmamatcher per säsong plus borta- och slutspelsmatcher. Den syns dessutom i samtliga TikTok- och Instagram-inlägg vi publicerar.
-          </p>
+        <div class="kit-group" role="rowgroup">
+          <div class="kit-group-title">Byxor</div>
+          <button type="button" class="kit-row" role="row" data-pos="pos_A" data-kit-view="pants-front"><span class="kit-name">Byxor fram</span><span class="kit-price">15 000 kr</span><span class="kit-status">Löfbergs</span></button>
+          <button type="button" class="kit-row is-free" role="row" data-pos="pos_B" data-kit-view="pants-back"><span class="kit-name">Byxor bak</span><span class="kit-price">10 000 kr</span><span class="kit-status">Ledig</span></button>
         </div>
+
+        <div class="kit-group" role="rowgroup">
+          <div class="kit-group-title">Hjälm</div>
+          <button type="button" class="kit-row" role="row" data-pos="pos_Panna" data-kit-view="helmet"><span class="kit-name">Panna</span><span class="kit-price">10 000 kr</span><span class="kit-status">SUHL</span></button>
+          <button type="button" class="kit-row" role="row" data-pos="pos_Sida" data-kit-view="helmet"><span class="kit-name">Sidor</span><span class="kit-price">8 000 kr</span><span class="kit-status">Horda Stans</span></button>
+        </div>
+
+        <p class="kit-foot">Tröjan bärs i 10+ hemmamatcher per säsong plus borta- och slutspelsmatcher, och syns i lagets bilder och klipp. Är en plats bokad kan ni ställa er på väntelistan.</p>
       </div>
     </div>
 
@@ -314,7 +281,6 @@ Vi spelar i SUHL, en av Sveriges snabbast växande ligor — och det här är ba
         Intresserad av ett paket? <span class="accent">Testa kalkylatorn →</span>
       </a>
     </div>
-
   </div>
 </section>
 
@@ -688,6 +654,7 @@ Vi spelar i SUHL, en av Sveriges snabbast växande ligor — och det här är ba
 
 <script src="main.js"></script>
 <script src="refinements.js?v=4"></script>
+<script src="kit-zones.js?v=1"></script>
 
 <!-- Cloudflare Web Analytics -->
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "027404b8d89c455f98b5e69a7b0d9174"}'></script>
