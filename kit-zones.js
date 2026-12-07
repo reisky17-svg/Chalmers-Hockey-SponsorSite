@@ -8,7 +8,9 @@
   const root = document.querySelector('.kit');
   if (!root) return;
 
-  const tabs = [...root.querySelectorAll('.kit-tabs [data-view]')];
+  // Flikarna, plus knapparna som växlar mellan hjälmens två bilder
+  const tabs = [...root.querySelectorAll('.kit-tabs [data-view], .kit-flip [data-view]')];
+  const flip = root.querySelector('.kit-flip');
   const stage = root.querySelector('.kit-stage');
   const views = [...root.querySelectorAll('.kit-view')];
   const zones = [...root.querySelectorAll('.kit-zone')];
@@ -19,7 +21,7 @@
   const cta = root.querySelector('.kit-cta');
   const nameInput = root.querySelector('#kit-name');
 
-  const GROUP = { 'troja-fram': 'Tröja', 'troja-bak': 'Tröja', 'byxor-fram': 'Byxor', 'byxor-bak': 'Byxor', 'hjalm': 'Hjälm' };
+  const GROUP = { 'troja-fram': 'Tröja', 'troja-bak': 'Tröja', 'byxor-fram': 'Byxor', 'byxor-bak': 'Byxor', 'hjalm': 'Hjälm', 'hjalm-sida': 'Hjälm' };
   const kr = n => n.toLocaleString('sv-SE').replace(/ | /g, ' ') + ' kr';
   const data = typeof PACKAGES !== 'undefined' ? PACKAGES : {};
 
@@ -98,14 +100,16 @@
 
   /* ---- Läge: vilket plagg som visas och vilken plats som är vald ---- */
   const narrow = window.matchMedia('(max-width: 520px)');
-  const state = { view: views[0].dataset.view, selected: null, preview: null };
+  const state = { view: views[0].dataset.view, selected: null, preview: null, previewView: null };
+  // En plats kan synas i flera bilder (Horda Stans finns på hjälmen både framifrån och från sidan)
+  const inView = (pos, view) => spots[pos].zones.some(z => z.closest('.kit-view').dataset.view === view);
 
   function render() {
     const active = state.preview || state.selected;
-    const view = state.preview ? spots[state.preview].view : state.view;
+    const view = state.preview ? state.previewView : state.view;
 
     tabs.forEach(t => {
-      const on = t.dataset.view === view;
+      const on = t.dataset.view === view || t.dataset.also === view;
       t.classList.toggle('is-active', on);
       t.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
@@ -114,6 +118,9 @@
       if (show && v.hidden) { v.hidden = false; fit(v); }
       else if (!show) v.hidden = true;
     });
+    const helmet = view.indexOf('hjalm') === 0;
+    if (flip) flip.hidden = !helmet;
+    stage.classList.toggle('has-flip', helmet);
     zones.forEach(z => {
       z.classList.toggle('is-on', z.dataset.pos === state.selected);
       z.classList.toggle('is-hl', z.dataset.pos === state.preview);
@@ -148,7 +155,8 @@
   function select(pos, fromList) {
     state.selected = state.selected === pos && !fromList ? null : pos;
     state.preview = null;
-    if (state.selected) state.view = spots[pos].view;
+    // Val i listan visar platsens egen bild, klick i bilden stannar i den bild man ser
+    if (state.selected && (fromList || !inView(pos, state.view))) state.view = spots[pos].view;
     render();
     // På mobil ligger listan under bilden: visa bilden när man väljer i listan
     if (fromList && viewer) {
@@ -159,7 +167,11 @@
       }
     }
   }
-  function preview(pos) { state.preview = pos; render(); }
+  function preview(pos, fromList) {
+    state.preview = pos;
+    state.previewView = pos ? (fromList || !inView(pos, state.view) ? spots[pos].view : state.view) : null;
+    render();
+  }
 
   /* ---- Händelser ---- */
   const canHover = window.matchMedia('(hover: hover)').matches;
@@ -168,7 +180,7 @@
   tabs.forEach(t => t.addEventListener('click', () => {
     state.view = t.dataset.view;
     state.preview = null;
-    if (state.selected && spots[state.selected].view !== state.view) state.selected = null;
+    if (state.selected && !inView(state.selected, state.view)) state.selected = null;
     render();
   }));
 
@@ -183,7 +195,7 @@
   rows.forEach(r => {
     r.addEventListener('click', () => select(r.dataset.pos, true));
     if (canHover) {
-      r.addEventListener('mouseenter', () => preview(r.dataset.pos));
+      r.addEventListener('mouseenter', () => preview(r.dataset.pos, true));
       r.addEventListener('mouseleave', () => preview(null));
     }
   });

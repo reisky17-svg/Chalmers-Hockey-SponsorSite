@@ -168,6 +168,36 @@
   pointer-events: none;
 }
 
+/* ---------- Hjälmen: växla mellan framifrån och från sidan ---------- */
+.kit-stage.has-flip .kit-stage-inner { inset: 4.5% 6% 15%; }
+.kit-flip {
+  position: absolute;
+  left: 50%;
+  bottom: 3.6%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(18, 32, 60, 0.1);
+}
+.kit-flip[hidden] { display: none; }
+.kit-flip button {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  padding: 0.55rem 1rem;
+  color: #2b3956;
+  font: 600 0.82rem/1 'Manrope', system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.kit-flip button:hover { color: #0c1930; }
+.kit-flip button.is-active { background: #12203c; color: #fff; }
+.kit-flip button:focus-visible { outline: 2px solid #12203c; outline-offset: 2px; }
+
 /* Hjälmens sidor sedda framifrån: märket följer hjälmens rundning */
 .kit-zone--side-l { transform: perspective(60cqw) rotateY(-38deg) rotate(-9deg); }
 .kit-zone--side-r { transform: perspective(60cqw) rotateY(38deg) rotate(9deg); }
