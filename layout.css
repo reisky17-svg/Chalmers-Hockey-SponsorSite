@@ -8,7 +8,7 @@
 /* ---------- Globalt ---------- */
 html { -webkit-text-size-adjust: 100%; }
 body { overflow-x: clip; }
-.hero { overflow: clip; }
+.hero, .hero--refined { overflow-x: clip !important; }
 
 @media (max-width: 768px) {
   :root { --section-pad: clamp(3.5rem, 9vh, 5rem); }
@@ -37,8 +37,12 @@ body { overflow-x: clip; }
 .nav-social:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
 .nav-right .nav-cta { white-space: nowrap; }
 
-@media (max-width: 960px) {
+.brand { white-space: nowrap; }
+@media (max-width: 1100px) {
   .nav-cta--site { display: none !important; }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .nav-links { gap: 1.2rem !important; }
 }
 @media (max-width: 480px) {
   .nav-inner { padding: 0.6rem 1rem !important; gap: 0.75rem !important; }
@@ -48,9 +52,39 @@ body { overflow-x: clip; }
   .nav-social { width: 34px; height: 34px; }
   .nav-right .nav-cta { padding: 0.5rem 0.8rem; font-size: 0.78rem; }
 }
-@media (max-width: 360px) {
+@media (max-width: 384px) {
+  .nav-inner { gap: 0.4rem !important; }
+  .brand { font-size: 0.84rem !important; gap: 0.4rem !important; }
+  .nav-social { width: 30px; }
+  .nav-right .nav-cta { padding: 0.5rem 0.65rem; }
+}
+@media (max-width: 349px) {
   .brand > span:not(.brand-logo) { display: none; }
 }
+
+/* ---------- Hero: små datorskärmar ----------
+   Rubriken var så bred att den gick in över spelarens ansikte. */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .hero--refined .display { font-size: clamp(3.3rem, 6vw, 4.5rem) !important; }
+  .hero--refined .hero-ctas {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    width: auto !important;
+  }
+  .hero--refined .hero-ctas .btn-primary,
+  .hero--refined .hero-ctas .btn-ghost { width: auto !important; }
+  .hero--refined p.lead { max-width: 36ch !important; }
+  .hero--refined .hero-stats { gap: 1.3rem !important; }
+}
+/* Under 1100 px skjuts spelaren åt höger så att den inte täcker texten */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .hero--refined .hero-player-wrap {
+    transform: translateX(calc((1100px - 100vw) * 0.55)) !important;
+  }
+}
+.hero--refined .display .accent { padding: 0.04em 0.12em 0.06em; }
+.hero--refined .display > .hero-since { display: block !important; margin-top: 1.1rem; }
+.hero-stat-num .unit { font-size: 0.8em; margin-left: 0.05em; }
 
 /* ---------- Hero: staplad layout på mobil och surfplatta ---------- */
 @media (max-width: 900px) {
