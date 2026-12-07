@@ -2,16 +2,13 @@
    - Visar ett plagg i taget och markerar platsen man pekar på eller väljer.
    - Hämtar status och pris från PACKAGES i main.js, så att en bokning bara
      behöver ändras på ett ställe. Saknas PACKAGES gäller texten i index.html.
-   - Lediga platser kan visa besökarens eget företagsnamn.
-   - Hjälmen har två bilder, framifrån och från sidan, som man växlar mellan. */
+   - Lediga platser kan visa besökarens eget företagsnamn. */
 (function () {
   'use strict';
   const root = document.querySelector('.kit');
   if (!root) return;
 
-  // Flikarna, plus knapparna som växlar mellan hjälmens två bilder
-  const tabs = [...root.querySelectorAll('.kit-tabs [data-view], .kit-flip [data-view]')];
-  const flip = root.querySelector('.kit-flip');
+  const tabs = [...root.querySelectorAll('.kit-tabs [data-view]')];
   const stage = root.querySelector('.kit-stage');
   const views = [...root.querySelectorAll('.kit-view')];
   const zones = [...root.querySelectorAll('.kit-zone')];
@@ -22,7 +19,7 @@
   const cta = root.querySelector('.kit-cta');
   const nameInput = root.querySelector('#kit-name');
 
-  const GROUP = { 'troja-fram': 'Tröja', 'troja-bak': 'Tröja', 'byxor-fram': 'Byxor', 'byxor-bak': 'Byxor', 'hjalm': 'Hjälm', 'hjalm-sida': 'Hjälm' };
+  const GROUP = { 'troja-fram': 'Tröja', 'troja-bak': 'Tröja', 'byxor-fram': 'Byxor', 'byxor-bak': 'Byxor', 'hjalm': 'Hjälm' };
   const kr = n => n.toLocaleString('sv-SE').replace(/ | /g, ' ') + ' kr';
   const data = typeof PACKAGES !== 'undefined' ? PACKAGES : {};
 
@@ -108,7 +105,7 @@
     const view = state.preview ? spots[state.preview].view : state.view;
 
     tabs.forEach(t => {
-      const on = t.dataset.view === view || t.dataset.also === view;
+      const on = t.dataset.view === view;
       t.classList.toggle('is-active', on);
       t.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
@@ -117,9 +114,6 @@
       if (show && v.hidden) { v.hidden = false; fit(v); }
       else if (!show) v.hidden = true;
     });
-    const helmet = view.indexOf('hjalm') === 0;
-    if (flip) flip.hidden = !helmet;
-    stage.classList.toggle('has-flip', helmet);
     zones.forEach(z => {
       z.classList.toggle('is-on', z.dataset.pos === state.selected);
       z.classList.toggle('is-hl', z.dataset.pos === state.preview);

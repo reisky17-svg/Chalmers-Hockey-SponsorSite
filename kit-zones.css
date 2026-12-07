@@ -145,50 +145,32 @@
 }
 .kit-zone--stack { flex-direction: column; gap: 7%; }
 .kit-zone--stack img { max-height: 45%; }
-/* Löfbergs ICE på byxorna: liten logga över stora bokstäver */
-.kit-zone--stack img:has(+ .kit-ice) { max-width: 88%; max-height: 30%; }
+/* Löfbergs ICE på byxorna: ICE i full bredd längst ner, märket ovanför */
+.kit-zone--ice img {
+  position: absolute;
+  left: 2%;
+  top: 0;
+  width: 64%;
+  max-height: none;
+}
 .kit-ice {
-  position: relative;
-  font: 700 64cqw/0.8 'Big Shoulders Display', 'Manrope', sans-serif;
-  letter-spacing: 0.03em;
-  opacity: 0.95;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  text-align: center;
+  font: 700 96cqw/0.72 'Big Shoulders Display', 'Manrope', sans-serif;
+  letter-spacing: 0.035em;
+  margin-right: -0.035em;
+  transform: scaleY(1.12);       /* bokstäverna på byxorna är högre och smalare */
+  transform-origin: 50% 100%;
+  opacity: 0.96;
   pointer-events: none;
 }
 
-/* ---------- Hjälmen: växla mellan framifrån och från sidan ---------- */
-.kit-stage.has-flip .kit-stage-inner { inset: 4.5% 6% 15%; }
-.kit-flip {
-  position: absolute;
-  left: 50%;
-  bottom: 3.6%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 999px;
-  background: rgba(18, 32, 60, 0.1);
-}
-.kit-flip[hidden] { display: none; }
-.kit-flip button {
-  appearance: none;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  padding: 0.55rem 1rem;
-  color: #2b3956;
-  font: 600 0.82rem/1 'Manrope', system-ui, sans-serif;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 0.15s, color 0.15s;
-}
-.kit-flip button:hover { color: #0c1930; }
-.kit-flip button.is-active { background: #12203c; color: #fff; }
-.kit-flip button:focus-visible { outline: 2px solid #12203c; outline-offset: 2px; }
-
-/* Platsen ligger över en dekal som redan finns i bilden */
-.kit-zone--print { border-radius: 8% / 18%; }
-.kit-zone--print.is-free,
-.kit-zone--print[data-text] { background: #222d4b; }
+/* Hjälmens sidor sedda framifrån: märket följer hjälmens rundning */
+.kit-zone--side-l { transform: perspective(60cqw) rotateY(-38deg) rotate(-9deg); }
+.kit-zone--side-r { transform: perspective(60cqw) rotateY(38deg) rotate(9deg); }
 
 /* Text i platsen: "Ledig", partnerns namn eller besökarens eget namn */
 .kit-zone-label {
