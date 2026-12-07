@@ -1,190 +1,346 @@
 /* =========================================================
    Matchstället: reklamplatser på tröja, byxor och hjälm
-   Ersätter den tidigare hotspot-grafiken (.jersey-stage).
+   Hör ihop med sektionen #paket i index.html och kit-zones.js.
    ========================================================= */
-.kit-section {
+.kit {
+  --kit-stage: #dfe4ec;          /* ljus fond bakom plaggen */
+  --kit-line: rgba(255, 255, 255, 0.1);
+  --kit-line-strong: rgba(255, 255, 255, 0.18);
   background: var(--bg-2);
   border-top: 1px solid var(--border);
   padding-bottom: calc(var(--section-pad) / 2);
 }
+.kit .section-head { margin-bottom: 2.5rem; }
 
-.kit-layout {
+.kit-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 4vw, 3.5rem);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4.5vw, 4rem);
   align-items: start;
-  margin-top: 2.5rem;
 }
 
-/* ---------- Vyväljare ---------- */
+/* ---------- Panel: flikar, bild, bildtext ---------- */
+.kit-panel {
+  border: 1px solid var(--kit-line-strong);
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(4, 10, 20, 0.35);
+}
+
 .kit-tabs {
   display: flex;
-  gap: 0.25rem;
-  border-bottom: 1px solid var(--border-strong);
-  margin-bottom: 1rem;
   overflow-x: auto;
   scrollbar-width: none;
+  border-bottom: 1px solid var(--kit-line);
 }
 .kit-tabs::-webkit-scrollbar { display: none; }
 .kit-tabs button {
+  flex: 1 0 auto;
   appearance: none;
-  background: none;
   border: 0;
+  background: none;
+  padding: 0.95rem 0.6rem 0.85rem;
   border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
-  padding: 0.7rem 0.85rem;
   color: var(--muted);
-  font: 500 0.92rem/1 'Manrope', system-ui, sans-serif;
+  font: 500 0.88rem/1 'Manrope', system-ui, sans-serif;
   white-space: nowrap;
   cursor: pointer;
-  transition: color .15s, border-color .15s;
+  transition: color 0.15s;
 }
 .kit-tabs button:hover { color: var(--text); }
-.kit-tabs button.is-active { color: var(--text); border-bottom-color: var(--text); }
+.kit-tabs button.is-active {
+  color: var(--text);
+  font-weight: 600;
+  border-bottom-color: var(--red);
+}
+.kit-tabs button:focus-visible,
+.kit-row:focus-visible,
+.kit-cta:focus-visible,
+.kit-zone:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
 
-/* ---------- Bild med platser ---------- */
 .kit-stage {
+  position: relative;
+  aspect-ratio: 1 / 1.04;
+  background: var(--kit-stage);
+}
+.kit-stage-inner {
+  position: absolute;
+  inset: 5.5% 6%;
   container-type: size;
-  aspect-ratio: 1 / 0.95;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #04090f;
-  border-radius: 12px;
-  overflow: hidden;
+  display: grid;
+  place-items: center;
 }
 .kit-view {
   position: relative;
   margin: 0;
-  /* Bilden fyller ytan utan att ändra proportioner; zonerna följer bilden */
-  width: min(100cqw, 100cqh * var(--ar, 1));
-  aspect-ratio: var(--ar, 1);
+  /* Plagget fyller ytan med rätt proportioner, platserna följer bilden */
+  width: min(100cqw, 100cqh * (var(--ar)));
+  aspect-ratio: var(--ar);
+  container-type: size;
+  animation: kit-in 0.2s ease-out;
 }
 .kit-view[hidden] { display: none; }
 .kit-view > img {
   display: block;
   width: 100%;
   height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
 }
+@keyframes kit-in { from { opacity: 0; } to { opacity: 1; } }
 
+/* ---------- Platserna på plagget ---------- */
 .kit-zone {
   position: absolute;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2px;
+  gap: 8%;
+  padding: 0;
   border: 0;
-  background: none;
   border-radius: 3px;
+  background: none;
+  color: #fff;
   cursor: pointer;
-  transition: background-color .15s, outline-color .15s;
-  outline: 1.5px solid transparent;
-  outline-offset: 2px;
+  container-type: size;
+  -webkit-tap-highlight-color: transparent;
 }
+/* Ram som syns när platsen är ledig, vald eller pekas på */
+.kit-zone::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: inherit;
+  border: 1.5px solid transparent;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.kit-zone.is-free::before {
+  inset: 0;
+  border: 1.5px dashed rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.08);
+}
+.kit-zone:hover::before,
+.kit-zone.is-hl::before {
+  border-color: rgba(255, 255, 255, 0.9);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+.kit-zone.is-on::before {
+  border: 2px solid #fff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Partnerns logga, visad som vitt tryck */
 .kit-zone img {
+  position: relative;
+  min-width: 0;
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  /* Logotyper visas som tryck i vitt, som på riktiga matchstället */
   filter: brightness(0) invert(1);
-  opacity: 0.92;
+  opacity: 0.94;
   pointer-events: none;
 }
-.kit-zone.is-free {
-  border: 1.5px dashed rgba(255, 255, 255, 0.8);
-  background: rgba(255, 255, 255, 0.07);
-}
-.kit-zone.is-free::after {
-  content: 'Ledig';
-  color: rgba(255, 255, 255, 0.9);
-  font: 600 clamp(0.5rem, 1.6cqw, 0.72rem)/1 'Manrope', system-ui, sans-serif;
-  letter-spacing: 0.02em;
-}
-.kit-zone:hover,
-.kit-zone:focus-visible,
-.kit-zone.is-hl {
-  outline-color: #fff;
-  background-color: rgba(255, 255, 255, 0.12);
-}
-.kit-zone.is-free:hover,
-.kit-zone.is-free:focus-visible,
-.kit-zone.is-free.is-hl {
-  border-style: solid;
-  border-color: #fff;
-  outline-color: transparent;
-}
+.kit-zone--stack { flex-direction: column; gap: 10%; }
+.kit-zone--stack img { max-height: 45%; }
 
-.kit-hint {
-  margin: 0.85rem 0 0;
+/* Text i platsen: "Ledig", partnerns namn eller besökarens eget namn */
+.kit-zone-label {
+  position: relative;
+  white-space: nowrap;
+  font: 600 42cqh/1 'Manrope', system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  transform-origin: center;
+  pointer-events: none;
+}
+.kit-zone.has-name .kit-zone-label,
+.kit-zone.is-taken .kit-zone-label {
+  font: 800 78cqh/1 'Big Shoulders Display', 'Manrope', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.kit-zone.has-name::before {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: none;
+}
+.kit-zone.has-name:hover::before,
+.kit-zone.has-name.is-hl::before { border-color: rgba(255, 255, 255, 0.9); }
+.kit-zone.has-name.is-on::before { border-color: #fff; }
+
+/* ---------- Bildtext med vald plats ---------- */
+.kit-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.9rem;
+  padding: 0.9rem 1.15rem;
+  border-top: 1px solid var(--kit-line);
+}
+.kit-caption-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.kit-caption-title {
+  color: var(--text);
+  font: 600 1.02rem/1.2 'Manrope', system-ui, sans-serif;
+}
+.kit-caption-meta {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+.kit-caption-meta .is-free-text { color: var(--green); font-weight: 600; }
+
+.kit-cta {
+  flex: none;
+  appearance: none;
+  border: 1px solid var(--red);
+  border-radius: 8px;
+  background: var(--red);
+  color: #fff;
+  padding: 0.7rem 1.05rem;
+  font: 600 0.9rem/1 'Manrope', system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.kit-cta:hover { background: #bd1f37; border-color: #bd1f37; }
+.kit-cta.is-quiet {
+  background: none;
+  border-color: var(--kit-line-strong);
+  color: var(--text);
+}
+.kit-cta.is-quiet:hover { border-color: #fff; background: none; }
+.kit-cta[hidden] { display: none; }
+
+/* ---------- Prova med eget namn ---------- */
+.kit-try {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
   color: var(--muted);
   font-size: 0.88rem;
 }
+.kit-try input {
+  flex: 0 1 15rem;
+  min-width: 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--kit-line-strong);
+  border-radius: 8px;
+  background: rgba(4, 10, 20, 0.35);
+  color: var(--text);
+  font: 500 0.9rem/1.2 'Manrope', system-ui, sans-serif;
+}
+.kit-try input::placeholder { color: var(--muted); opacity: 0.8; }
+.kit-try input:focus { outline: none; border-color: #fff; }
 
-/* ---------- Tabell ---------- */
-.kit-table { font-size: 0.95rem; }
+/* ---------- Lista ---------- */
+.kit-list { font-size: 0.95rem; }
+.kit-list ul { list-style: none; margin: 0; padding: 0; }
+.kit-list-head,
 .kit-row {
   display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr;
+  grid-template-columns: 1.4rem minmax(0, 1.25fr) minmax(0, 0.9fr) minmax(0, 1.25fr);
   align-items: center;
-  gap: 1rem;
+  column-gap: 0.75rem;
+  padding: 0 0.75rem;
+}
+.kit-list-head {
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--kit-line-strong);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.kit-group {
+  margin: 0;
+  padding: 1.5rem 0.75rem 0.5rem;
+  color: var(--text);
+  font: 700 0.8rem/1 'Manrope', system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.kit-list-head + .kit-group { padding-top: 1.2rem; }
+.kit-row {
+  appearance: none;
   width: 100%;
-  padding: 0.8rem 0.5rem;
+  min-height: 3.1rem;
   border: 0;
-  border-bottom: 1px solid var(--border);
+  border-top: 1px solid var(--kit-line);
   background: none;
   color: var(--text);
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: background-color .15s;
+  box-shadow: inset 2px 0 0 transparent;
+  transition: background-color 0.15s, box-shadow 0.15s;
 }
 .kit-row:hover,
-.kit-row:focus-visible,
-.kit-row.is-hl { background: rgba(255, 255, 255, 0.04); }
-.kit-row--head {
-  cursor: default;
-  padding-top: 0;
+.kit-row.is-hl { background: rgba(255, 255, 255, 0.045); }
+.kit-row.is-on {
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 2px 0 0 var(--red);
+}
+.kit-letter {
   color: var(--muted);
   font-size: 0.8rem;
-  border-bottom-color: var(--border-strong);
+  font-variant-numeric: tabular-nums;
 }
-.kit-row--head:hover { background: none; }
+.kit-name { font-weight: 600; }
 .kit-price { font-variant-numeric: tabular-nums; }
-.kit-status { color: var(--muted); }
+.kit-status { color: var(--muted); line-height: 1.3; }
+.kit-row:not(.is-free) .kit-name,
+.kit-row:not(.is-free) .kit-price { color: #c5d2e6; font-weight: 500; }
 .kit-row.is-free .kit-status {
-  color: var(--text);
-  font-weight: 600;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
+  color: var(--green);
+  font-weight: 600;
 }
 .kit-row.is-free .kit-status::before {
   content: '';
+  flex: none;
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--green);
-}
-
-.kit-group-title {
-  padding: 1.4rem 0.5rem 0.4rem;
-  color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  background: currentColor;
 }
 .kit-foot {
-  margin: 1.4rem 0 0;
+  margin: 0;
+  padding: 1.1rem 0.75rem 0;
+  border-top: 1px solid var(--kit-line);
   color: var(--muted);
   font-size: 0.88rem;
   line-height: 1.6;
 }
 
-@media (max-width: 860px) {
-  .kit-layout { grid-template-columns: minmax(0, 1fr); margin-top: 1.75rem; }
-  .kit-tabs { gap: 0; }
-  .kit-tabs button { padding: 0.7rem 0.4rem; font-size: 0.8rem; }
-  .kit-row { padding: 0.75rem 0.25rem; gap: 0.5rem; }
-  .kit-group-title { padding-left: 0.25rem; }
+/* ---------- Smalare skärmar ---------- */
+@media (max-width: 900px) {
+  .kit-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .kit-viewer { scroll-margin-top: 6.5rem; }
+}
+@media (max-width: 520px) {
+  .kit .section-head { margin-bottom: 1.75rem; }
+  .kit-tabs button { padding: 0.9rem 0.3rem 0.8rem; font-size: 0.8rem; }
+  .kit-stage-inner { inset: 5% 4.5%; }
+  .kit-caption { padding: 0.85rem 0.9rem; gap: 0.75rem; }
+  .kit-cta { padding: 0.7rem 0.8rem; font-size: 0.85rem; }
+  .kit-try { flex-direction: column; align-items: stretch; gap: 0.5rem; }
+  .kit-try input { flex: none; font-size: 1rem; } /* 16 px: ingen zoom i iOS */
+  .kit-list-head,
+  .kit-row { padding: 0 0.35rem; column-gap: 0.5rem; grid-template-columns: 1.1rem minmax(0, 1.1fr) minmax(0, 0.95fr) minmax(0, 1.2fr); }
+  .kit-group { padding-left: 0.35rem; }
+  .kit-foot { padding-left: 0.35rem; padding-right: 0.35rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-view { animation: none; }
+  .kit-zone::before, .kit-row, .kit-cta, .kit-tabs button { transition: none; }
 }

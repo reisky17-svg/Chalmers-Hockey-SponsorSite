@@ -30,10 +30,12 @@ Sidan har två primära mål:
 - Visar uppskattad räckvidd och CPM
 - Jämförelse mot marknadsstandard för betalda annonser
 
-### Tröjzon-visualisering
-- Klickbara zoner på match-tröjan (C, D, E, F, H, X, A, B)
-- Lediga zoner pulserar grönt, bokade visas röda
-- Klick på en zon öppnar kontaktformulär med zon-info förifylld
+### Matchställets reklamplatser
+- Tröja, byxor och hjälm visas ett plagg i taget. Bokade platser visar partnerns logga, lediga har streckad ram.
+- Listan bredvid visar plats, pris per år och status. Välj en plats i bilden eller listan för att skicka en förfrågan eller ställa sig på väntelistan.
+- Besökaren kan skriva sitt företagsnamn och se det på de lediga platserna.
+- **Ändra en bokning:** sätt `status` och `takenBy` för platsen i `PACKAGES` i `main.js`. Sektionen läser därifrån. Lägg sedan partnerns logga i platsens knapp i `index.html` (`<button class="kit-zone" ...>`); tills dess visas namnet som text.
+- Filer: sektionen `#paket` i `index.html`, `kit-zones.css`, `kit-zones.js`, bilder i `assets/kit/`.
 
 ### Kontaktformulär med Web3Forms
 - Riktigt formulär med obligatoriska fält
