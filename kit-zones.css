@@ -145,6 +145,15 @@
 }
 .kit-zone--stack { flex-direction: column; gap: 7%; }
 .kit-zone--stack img { max-height: 45%; }
+/* Löfbergs ICE på byxorna: liten logga över stora bokstäver */
+.kit-zone--stack img:has(+ .kit-ice) { max-width: 58%; max-height: 22%; }
+.kit-ice {
+  position: relative;
+  font: 700 62cqh/0.8 'Big Shoulders Display', 'Manrope', sans-serif;
+  letter-spacing: 0.03em;
+  opacity: 0.95;
+  pointer-events: none;
+}
 
 /* Spelarnummer på ryggen, bara för att bilden ska likna den riktiga tröjan */
 .kit-number {
