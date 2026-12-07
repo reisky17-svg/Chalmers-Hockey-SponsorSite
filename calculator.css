@@ -135,7 +135,9 @@
 
 /* ---------- Budget ---------- */
 .calc-budget { display: flex; align-items: center; gap: 0.6rem; }
-.calc-budget input { max-width: 11rem; }
+.calc-budget input { max-width: 11rem; background-image: none; padding-right: 1rem; -moz-appearance: textfield; }
+.calc-budget input::-webkit-outer-spin-button,
+.calc-budget input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .calc-budget-unit { font-size: 0.85rem; color: var(--muted); }
 .calc-budget-status { font-size: 0.82rem; margin-top: 0.5rem; min-height: 1.2em; line-height: 1.4; }
 .calc-budget-status.is-ok { color: var(--green); }
