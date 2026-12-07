@@ -10,13 +10,7 @@ const CALC_CONFIG = {
   basRequired: true,
   // Max antal hemmamatcher med fysisk närvaro. [PLATSHÅLLARE: antal hemmamatcher 26/27]
   maxMatches: 8,
-  maxPosts: 10,
-  // Visningar per inlägg. Median per TikTok-video, inte en garanti.
-  reach: {
-    show: true,
-    medianViewsPerPost: 9408,
-    source: 'Median per TikTok-video, 56 videor publicerade juni 2025 – 20 maj 2026 (visningar räknade 21 maj 2026). Instagram ingår inte.'
-  }
+  maxPosts: 10
 };
 
 /* Startförslag per mål. FÖRSLAG från kalkylatorn, inte bestämda paket. */
@@ -133,13 +127,6 @@ function renderSummary(){
   if (!el) return;
   const { lines, total } = getCalcSummary();
 
-  const reachHtml = (CALC_CONFIG.reach.show && calcState.posts > 0) ? `
-    <div class="calc-reach">
-      <div class="cr-num tnum">ca ${(CALC_CONFIG.reach.medianViewsPerPost * calcState.posts).toLocaleString('sv-SE')}</div>
-      <div class="cr-label">förväntade visningar på TikTok för ${calcState.posts === 1 ? 'ert inlägg' : `era ${calcState.posts} inlägg`}</div>
-      <div class="cr-source">${CALC_CONFIG.reach.source} Ett enskilt inlägg kan gå både bättre och sämre.</div>
-    </div>` : '';
-
   el.innerHTML = `
     <div class="result-header">
       <h3>Ert paket</h3>
@@ -151,7 +138,6 @@ function renderSummary(){
     <ul class="result-items">
       ${lines.map(l => `<li><div class="name"><strong>${l.label}</strong></div><div class="price tnum">${sek(l.price)}</div></li>`).join('')}
     </ul>
-    ${reachHtml}
     <p class="calc-note">Priserna gäller säsongen 26/27. Paketet är en förfrågan, vi bekräftar innehåll och tillgänglighet när vi hörs.</p>
     <button type="button" class="btn-primary calc-cta" onclick="openContactModal('calculator')">Skicka förfrågan med det här paketet →</button>
   `;

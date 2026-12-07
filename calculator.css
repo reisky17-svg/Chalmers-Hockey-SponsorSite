@@ -143,16 +143,6 @@
 
 /* ---------- Resultat ---------- */
 .calc2 .calc-result .result-items .price { white-space: nowrap; }
-.calc-reach {
-  margin: 1.2rem 0 0;
-  padding: 1rem 1.1rem;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: rgba(255,255,255,0.02);
-}
-.cr-num { font-size: 1.5rem; font-weight: 800; }
-.cr-label { font-size: 0.85rem; color: var(--text); margin-top: 0.1rem; }
-.cr-source { font-size: 0.72rem; color: var(--muted-2); margin-top: 0.5rem; line-height: 1.45; }
 .calc-note { font-size: 0.78rem; color: var(--muted); margin: 1.1rem 0; line-height: 1.45; }
 .calc-cta { width: 100%; justify-content: center; text-align: center; }
 
