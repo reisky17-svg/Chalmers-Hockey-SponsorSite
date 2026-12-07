@@ -1,0 +1,233 @@
+/* ============================================================
+   layout.css — layout- och mobilfixar (dec 2026)
+   Laddas efter main.css och refinements.css. Regler här ska vinna
+   över de äldre mobil-"batcharna" i refinements.css, därav en del
+   !important. Rör inte matchställ, räckvidd, klipp eller kalkylator.
+   ============================================================ */
+
+/* ---------- Globalt ---------- */
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: clip; }
+.hero { overflow: clip; }
+
+@media (max-width: 768px) {
+  :root { --section-pad: clamp(3.5rem, 9vh, 5rem); }
+  section { padding-left: 1.1rem; padding-right: 1.1rem; }
+  .container { padding-left: 0; padding-right: 0; }
+}
+
+/* ---------- Nav ---------- */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+.nav-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  color: var(--muted);
+  transition: color 0.18s, background 0.18s;
+}
+.nav-social svg { width: 18px; height: 18px; }
+.nav-social:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+.nav-right .nav-cta { white-space: nowrap; }
+
+@media (max-width: 960px) {
+  .nav-cta--site { display: none !important; }
+}
+@media (max-width: 480px) {
+  .nav-inner { padding: 0.6rem 1rem !important; gap: 0.75rem !important; }
+  .brand { font-size: 0.92rem !important; gap: 0.5rem !important; }
+  .brand-logo { width: 32px !important; height: 32px !important; }
+  .nav-right { gap: 0.25rem; }
+  .nav-social { width: 34px; height: 34px; }
+  .nav-right .nav-cta { padding: 0.5rem 0.8rem; font-size: 0.78rem; }
+}
+@media (max-width: 360px) {
+  .brand > span:not(.brand-logo) { display: none; }
+}
+
+/* ---------- Hero: staplad layout på mobil och surfplatta ---------- */
+@media (max-width: 900px) {
+  .hero--refined {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    flex-wrap: nowrap !important;
+    padding: 2.5rem 1.1rem 0 !important;
+    min-height: 0 !important;
+  }
+  .hero--refined .hero-inner {
+    flex: none !important;
+    width: 100% !important;
+    max-width: 640px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: relative;
+    z-index: 3;
+  }
+  .hero--refined .hero-text,
+  .hero--refined h1.display,
+  .hero--refined p.lead {
+    text-align: left !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-width: none !important;
+  }
+  .hero--refined .display {
+    font-size: clamp(2.4rem, 11vw, 4rem) !important;
+    line-height: 1 !important;
+  }
+  .hero--refined .hero-since {
+    display: block !important;
+    margin-top: 0.9rem !important;
+  }
+  .hero--refined .display .accent { height: auto !important; }
+  .hero--refined .hero-br-mob { display: none; }
+  .hero--refined p.lead {
+    max-width: 56ch !important;
+    font-size: 1rem !important;
+    line-height: 1.6 !important;
+    margin-bottom: 1.4rem !important;
+  }
+  .hero--refined .hero-ctas {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    gap: 0.6rem !important;
+  }
+  .hero--refined .hero-ctas .btn-primary,
+  .hero--refined .hero-ctas .btn-ghost {
+    width: auto !important;
+    flex: 1 1 auto !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  .hero--refined .hero-stats {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 1.6rem !important;
+    margin-top: 1.6rem !important;
+    padding-top: 1.2rem !important;
+  }
+  .hero--refined .hero-stat-num { font-size: 1.7rem !important; }
+  .hero--refined .hero-stat-label { font-size: 0.62rem !important; }
+
+  /* Spelaren under texten i stället för bakom den */
+  .hero--refined .hero-visual {
+    position: relative !important;
+    inset: auto !important;
+    top: auto !important;
+    right: auto !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: clamp(300px, 80vw, 480px) !important;
+    min-height: 0 !important;
+    margin: 0.5rem 0 0 !important;
+    flex: none !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-end !important;
+    overflow: hidden !important;
+    opacity: 1;
+    z-index: 2 !important;
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  }
+  .hero--refined .hero-player-wrap {
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+  }
+  .hero--refined .hero-player {
+    width: auto !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center top !important;
+    transform: none !important;
+    margin: 0 auto !important;
+  }
+  .hero-suhl { display: none !important; }
+}
+
+/* ---------- Meriter ---------- */
+.support-body { max-width: 52ch; }
+@media (max-width: 580px) {
+  .merit-grid { grid-template-columns: 1fr 1fr !important; }
+  .merit-box strong { font-size: 1.4rem; }
+  .merit-box span { font-size: 0.72rem; }
+}
+
+/* ---------- Partners ---------- */
+@media (max-width: 640px) {
+  .partners-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.7rem !important;
+  }
+  .partner-card { height: 92px !important; padding: 1rem !important; }
+  .partner-card--main { grid-column: 1 / -1; }
+}
+
+/* ---------- Kontakt ---------- */
+.contact-grid { align-items: center; }
+.contact-mail { font-weight: 600; }
+.social-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 0 auto 1.6rem;
+  padding: 0;
+}
+.social-links a {
+  display: grid;
+  grid-template-columns: 22px auto;
+  grid-template-rows: auto auto;
+  column-gap: 0.7rem;
+  align-items: center;
+  text-align: left;
+  padding: 0.75rem 1.1rem;
+  min-width: 190px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.18s, background 0.18s;
+}
+.social-links a:hover { border-color: var(--red-2); background: rgba(255, 255, 255, 0.06); }
+.social-links svg { grid-row: 1 / 3; width: 22px; height: 22px; color: var(--text); }
+.social-links span { font-weight: 700; font-size: 0.92rem; line-height: 1.2; }
+.social-links small { color: var(--muted); font-size: 0.78rem; line-height: 1.2; }
+.contact-home { color: var(--muted); font-size: 0.85rem; text-align: center; }
+
+@media (max-width: 600px) {
+  .contact-grid { flex-direction: column; align-items: stretch; }
+  .contact-grid a { justify-content: center; text-align: center; }
+  .social-links { flex-direction: column; align-items: stretch; }
+  .social-links a { min-width: 0; }
+}
+
+/* ---------- Footer ---------- */
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: 0.8rem;
+  font-size: 0.8rem;
+}
+.footer-links a { color: var(--muted); }
+.footer-links a:hover { color: var(--text); }
