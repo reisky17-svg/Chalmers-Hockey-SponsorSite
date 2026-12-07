@@ -3,13 +3,16 @@
    - Hämtar status och pris från PACKAGES i main.js, så att en bokning bara
      behöver ändras på ett ställe. Saknas PACKAGES gäller texten i index.html.
    - Lediga platser kan visa besökarens eget företagsnamn.
-   - Hjälmen går att vrida med reglaget eller genom att dra i den. */
+   - Hjälmen har två bilder, framifrån och från sidan, som man växlar mellan. */
 (function () {
   'use strict';
   const root = document.querySelector('.kit');
   if (!root) return;
 
-  const tabs = [...root.querySelectorAll('.kit-tabs [data-view]')];
+  // Flikarna, plus knapparna som växlar mellan hjälmens två bilder
+  const tabs = [...root.querySelectorAll('.kit-tabs [data-view], .kit-flip [data-view]')];
+  const flip = root.querySelector('.kit-flip');
+  const stage = root.querySelector('.kit-stage');
   const views = [...root.querySelectorAll('.kit-view')];
   const zones = [...root.querySelectorAll('.kit-zone')];
   const rows = [...root.querySelectorAll('.kit-row')];
@@ -19,7 +22,7 @@
   const cta = root.querySelector('.kit-cta');
   const nameInput = root.querySelector('#kit-name');
 
-  const GROUP = { 'troja-fram': 'Tröja', 'troja-bak': 'Tröja', 'byxor-fram': 'Byxor', 'byxor-bak': 'Byxor', 'hjalm': 'Hjälm' };
+  const GROUP = { 'troja-fram': 'Tröja', 'troja-bak': 'Tröja', 'byxor-fram': 'Byxor', 'byxor-bak': 'Byxor', 'hjalm': 'Hjälm', 'hjalm-sida': 'Hjälm' };
   const kr = n => n.toLocaleString('sv-SE').replace(/ | /g, ' ') + ' kr';
   const data = typeof PACKAGES !== 'undefined' ? PACKAGES : {};
 
@@ -96,148 +99,6 @@
     views.forEach(v => { if (!v.hidden) fit(v); });
   }
 
-  /* ---- Vridbar hjälm ----
-     Hjälmen är en 3D-modell som är renderad i förväg till en bildruta var
-     femte grad (assets/kit/hjalm/). Vänster håll är samma rutor spegelvända.
-     Märkena är vanliga platser som läggs ut på hjälmens yta: hörnen nedan är
-     punkter på modellen, och VP är kameran som bildrutorna togs med. */
-  const turnView = root.querySelector('.kit-view--turn');
-  const turn = turnView && (function () {
-    const STEP = 5, MAX = 110;
-    const VP = [5.1446, 0, 0, 0, 0, 5.1141, -0.1089, -0.1087, 0, -0.5593, -0.9961, -0.9941, 0, 1.6876, 9.4404, 9.6214];
-    const CAM = [0, 0.72, 9.6];
-    const SIZE = 1300, CROP = [164, 150, 972, 1017];   // renderingens storlek och utsnitt (x, y, bredd, höjd)
-    const MARKS = {
-      panna: { q: [[-0.2, 0.489, 1.265], [0.2, 0.489, 1.265], [0.2, 0.247, 1.329], [-0.2, 0.247, 1.329]], n: [0, 0.258, 0.966] },
-      hoger: { q: [[0.930, 0.562, 0.338], [0.925, 0.572, -0.402], [0.994, 0.331, -0.405], [1.000, 0.322, 0.335]], n: [0.961, 0.278, -0.004] },
-      vanster: { q: [[-0.925, 0.572, -0.402], [-0.930, 0.562, 0.338], [-1.000, 0.322, 0.335], [-0.994, 0.331, -0.405]], n: [-0.961, 0.278, -0.004] },
-    };
-    const canvas = turnView.querySelector('canvas');
-    const ctx = canvas.getContext('2d');
-    const control = root.querySelector('.kit-turn');
-    const slider = control.querySelector('input');
-    const stage = root.querySelector('.kit-stage');
-    const marks = [...turnView.querySelectorAll('[data-mark]')];
-    const frames = [];
-    let deg = +slider.value, loading = false, timer = 0;
-
-    function load() {
-      if (loading) return;
-      loading = true;
-      for (let a = 0; a <= MAX; a += STEP) {
-        const im = new Image();
-        im.onload = () => { frames[a / STEP] = im; draw(); };
-        im.src = 'assets/kit/hjalm/' + String(a).padStart(3, '0') + '.webp';
-      }
-    }
-    function draw() {
-      const want = Math.abs(deg) / STEP;
-      let best = null, dist = Infinity;
-      frames.forEach((im, i) => { if (Math.abs(i - want) < dist) { best = im; dist = Math.abs(i - want); } });
-      if (!best) return;
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (deg < 0) ctx.setTransform(-1, 0, 0, 1, canvas.width, 0);
-      ctx.drawImage(best, 0, 0, canvas.width, canvas.height);
-      turnView.classList.add('is-live');
-    }
-
-    const rot = (p, a) => { const c = Math.cos(a), s = Math.sin(a); return [p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c]; };
-    function project(p) {   // punkt på hjälmen -> läge i bildrutan (0..1)
-      const w = VP[3] * p[0] + VP[7] * p[1] + VP[11] * p[2] + VP[15];
-      const u = ((VP[0] * p[0] + VP[4] * p[1] + VP[8] * p[2] + VP[12]) / w + 1) / 2 * SIZE;
-      const v = (1 - (VP[1] * p[0] + VP[5] * p[1] + VP[9] * p[2] + VP[13]) / w) / 2 * SIZE;
-      return [(u - CROP[0]) / CROP[2], (v - CROP[1]) / CROP[3]];
-    }
-    // Avbildar en rektangel (w × h) på fyra hörn: uppe vänster, uppe höger, nere höger, nere vänster
-    function quadMatrix(w, h, q) {
-      const [x0, y0] = q[0], [x1, y1] = q[1], [x2, y2] = q[2], [x3, y3] = q[3];
-      const dx1 = x1 - x2, dx2 = x3 - x2, sx = x0 - x1 + x2 - x3;
-      const dy1 = y1 - y2, dy2 = y3 - y2, sy = y0 - y1 + y2 - y3;
-      const det = dx1 * dy2 - dx2 * dy1;
-      const g = (sx * dy2 - dx2 * sy) / det, k = (dx1 * sy - sx * dy1) / det;
-      const m = [(x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w,
-                 (x3 - x0 + k * x3) / h, (y3 - y0 + k * y3) / h, 0, k / h,
-                 0, 0, 1, 0, x0, y0, 0, 1];
-      return 'matrix3d(' + m.map(n => +n.toFixed(7)).join(',') + ')';
-    }
-    function place() {
-      const W = turnView.clientWidth, H = turnView.clientHeight, a = -deg * Math.PI / 180;
-      if (!W) return;
-      marks.forEach(z => {
-        const m = MARKS[z.dataset.mark];
-        const q3 = m.q.map(p => rot(p, a)), n = rot(m.n, a);
-        const c = [0, 1, 2].map(i => (q3[0][i] + q3[2][i]) / 2);
-        const v = [CAM[0] - c[0], CAM[1] - c[1], CAM[2] - c[2]];
-        const facing = (n[0] * v[0] + n[1] * v[1] + n[2] * v[2]) / Math.hypot(v[0], v[1], v[2]);
-        const away = facing < 0.3;   // märket är vänt bort från betraktaren
-        z.classList.toggle('is-away', away);
-        if (away) return;
-        z.style.opacity = Math.min(1, (facing - 0.3) / 0.15 + 0.15).toFixed(2);   // tonas in när det vrids fram
-        z.style.transform = quadMatrix(z.offsetWidth, z.offsetHeight, q3.map(p => { const r = project(p); return [r[0] * W, r[1] * H]; }));
-      });
-    }
-
-    function set(d) {
-      deg = Math.max(-MAX, Math.min(MAX, Math.round(d / STEP) * STEP));
-      slider.value = deg;
-      draw();
-      place();
-    }
-    function stop() { clearInterval(timer); timer = 0; }
-    function turnTo(target) {
-      stop();
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { set(target); return; }
-      timer = setInterval(() => {
-        if (deg === target) { stop(); return; }
-        set(deg + Math.sign(target - deg) * STEP);
-      }, 26);
-    }
-    // Vrid så att platsen syns (när man väljer den i listan)
-    function focus(pos) {
-      const side = deg < 0 ? -1 : 1;
-      if (pos === 'pos_Sida' && Math.abs(deg) < 60) turnTo(side * 75);
-      else if (pos === 'pos_Panna' && Math.abs(deg) > 40) turnTo(side * 20);
-    }
-    function sync(view) {
-      const on = view === 'hjalm';
-      control.hidden = !on;
-      stage.classList.toggle('is-turn', on);
-      if (!on) { stop(); return; }
-      load();
-      draw();
-      place();
-    }
-
-    slider.addEventListener('input', () => { stop(); set(+slider.value); });
-
-    // Dra i hjälmen för att vrida den
-    let drag = null, moved = false;
-    turnView.addEventListener('pointerdown', e => {
-      if (e.button) return;
-      drag = { x: e.clientX, deg };
-      moved = false;
-    });
-    window.addEventListener('pointermove', e => {
-      if (!drag) return;
-      const dx = e.clientX - drag.x;
-      if (!moved && Math.abs(dx) < 8) return;
-      moved = true;
-      stop();
-      turnView.classList.add('is-dragging');
-      set(drag.deg - dx / turnView.clientWidth * 190);
-    });
-    const end = () => { drag = null; turnView.classList.remove('is-dragging'); };
-    window.addEventListener('pointerup', end);
-    window.addEventListener('pointercancel', end);
-    // Ett drag ska inte räknas som ett klick på en plats
-    turnView.addEventListener('click', e => {
-      if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; }
-    }, true);
-
-    return { sync, place, focus };
-  })();
-
   /* ---- Läge: vilket plagg som visas och vilken plats som är vald ---- */
   const narrow = window.matchMedia('(max-width: 520px)');
   const state = { view: views[0].dataset.view, selected: null, preview: null };
@@ -247,7 +108,7 @@
     const view = state.preview ? spots[state.preview].view : state.view;
 
     tabs.forEach(t => {
-      const on = t.dataset.view === view;
+      const on = t.dataset.view === view || t.dataset.also === view;
       t.classList.toggle('is-active', on);
       t.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
@@ -256,7 +117,9 @@
       if (show && v.hidden) { v.hidden = false; fit(v); }
       else if (!show) v.hidden = true;
     });
-    if (turn) turn.sync(view);
+    const helmet = view.indexOf('hjalm') === 0;
+    if (flip) flip.hidden = !helmet;
+    stage.classList.toggle('has-flip', helmet);
     zones.forEach(z => {
       z.classList.toggle('is-on', z.dataset.pos === state.selected);
       z.classList.toggle('is-hl', z.dataset.pos === state.preview);
@@ -293,7 +156,6 @@
     state.preview = null;
     if (state.selected) state.view = spots[pos].view;
     render();
-    if (turn && fromList && state.selected) turn.focus(pos);
     // På mobil ligger listan under bilden: visa bilden när man väljer i listan
     if (fromList && viewer) {
       const r = viewer.getBoundingClientRect();
@@ -327,7 +189,7 @@
   rows.forEach(r => {
     r.addEventListener('click', () => select(r.dataset.pos, true));
     if (canHover) {
-      r.addEventListener('mouseenter', () => { preview(r.dataset.pos); if (turn) turn.focus(r.dataset.pos); });
+      r.addEventListener('mouseenter', () => preview(r.dataset.pos));
       r.addEventListener('mouseleave', () => preview(null));
     }
   });
@@ -352,8 +214,8 @@
   if (nameInput) nameInput.addEventListener('input', setLabels);
 
   // Passa in texten igen när bilden ändrar storlek eller ett typsnitt har laddats
-  const refit = () => { views.forEach(v => { if (!v.hidden) fit(v); }); if (turn) turn.place(); };
-  if ('ResizeObserver' in window) new ResizeObserver(refit).observe(root.querySelector('.kit-stage'));
+  const refit = () => views.forEach(v => { if (!v.hidden) fit(v); });
+  if ('ResizeObserver' in window) new ResizeObserver(refit).observe(stage);
   else window.addEventListener('resize', refit);
   if (document.fonts) {
     if (document.fonts.ready) document.fonts.ready.then(refit);

@@ -146,123 +146,49 @@
 .kit-zone--stack { flex-direction: column; gap: 7%; }
 .kit-zone--stack img { max-height: 45%; }
 /* Löfbergs ICE på byxorna: liten logga över stora bokstäver */
-.kit-zone--stack img:has(+ .kit-ice) { max-width: 58%; max-height: 22%; }
+.kit-zone--stack img:has(+ .kit-ice) { max-width: 88%; max-height: 30%; }
 .kit-ice {
   position: relative;
-  font: 700 62cqh/0.8 'Big Shoulders Display', 'Manrope', sans-serif;
+  font: 700 64cqw/0.8 'Big Shoulders Display', 'Manrope', sans-serif;
   letter-spacing: 0.03em;
   opacity: 0.95;
   pointer-events: none;
 }
 
-/* ---------- Vridbar hjälm ---------- */
-.kit-stage.is-turn .kit-stage-inner { inset: 4% 6% 17%; }
-.kit-view--turn {
-  cursor: grab;
-  touch-action: pan-y;        /* dra i sidled vrider, i höjdled rullar sidan */
-  user-select: none;
-  -webkit-user-select: none;
-}
-.kit-view--turn.is-dragging { cursor: grabbing; }
-.kit-view--turn.is-dragging .kit-zone { cursor: grabbing; }
-.kit-turn-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.kit-view--turn.is-live > img { visibility: hidden; }
-
-/* Märkena läggs ut på hjälmens yta av kit-zones.js */
-.kit-zone[data-mark] {
-  left: 0;
-  top: 0;
-  transform-origin: 0 0;
-}
-.kit-zone[data-mark].is-away { visibility: hidden; }
-.kit-zone--decal.is-taken {
-  border-radius: 5% / 15%;
-  background: #0b0c10;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
-}
-.kit-zone--decal.is-taken img {
-  max-width: 86%;
-  max-height: 72%;
-  filter: none;
-  opacity: 1;
-}
-.kit-zone--light.is-taken:not([data-text]) { background: #f3f4f6; border-radius: 6% / 10%; }
-.kit-zone--light.is-taken img { max-height: 80%; }
-.kit-zone--decal.is-taken::before { inset: -7px; }
-
-.kit-turn {
+/* ---------- Hjälmen: växla mellan framifrån och från sidan ---------- */
+.kit-stage.has-flip .kit-stage-inner { inset: 4.5% 6% 15%; }
+.kit-flip {
   position: absolute;
   left: 50%;
-  bottom: 4%;
-  width: min(74%, 21rem);
+  bottom: 3.6%;
   transform: translateX(-50%);
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.1rem;
-  color: #33415e;
-  font: 600 0.78rem/1 'Manrope', system-ui, sans-serif;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(18, 32, 60, 0.1);
 }
-.kit-turn[hidden] { display: none; }
-.kit-turn input {
+.kit-flip[hidden] { display: none; }
+.kit-flip button {
   appearance: none;
-  -webkit-appearance: none;
-  width: 100%;
-  height: 32px;
-  margin: 0;
+  border: 0;
+  border-radius: 999px;
   background: none;
+  padding: 0.55rem 1rem;
+  color: #2b3956;
+  font: 600 0.82rem/1 'Manrope', system-ui, sans-serif;
+  white-space: nowrap;
   cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
 }
-.kit-turn input::-webkit-slider-runnable-track {
-  height: 3px;
-  border-radius: 2px;
-  background: rgba(18, 32, 60, 0.25);
-}
-.kit-turn input::-moz-range-track {
-  height: 3px;
-  border-radius: 2px;
-  background: rgba(18, 32, 60, 0.25);
-}
-.kit-turn input::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 24px;
-  height: 24px;
-  margin-top: -10.5px;
-  border: 3px solid #fff;
-  border-radius: 50%;
-  background: #12203c;
-  box-shadow: 0 1px 4px rgba(18, 32, 60, 0.4);
-}
-.kit-turn input::-moz-range-thumb {
-  box-sizing: border-box;
-  width: 24px;
-  height: 24px;
-  border: 3px solid #fff;
-  border-radius: 50%;
-  background: #12203c;
-  box-shadow: 0 1px 4px rgba(18, 32, 60, 0.4);
-}
-.kit-turn input:focus-visible { outline: 2px solid #12203c; outline-offset: 2px; border-radius: 6px; }
+.kit-flip button:hover { color: #0c1930; }
+.kit-flip button.is-active { background: #12203c; color: #fff; }
+.kit-flip button:focus-visible { outline: 2px solid #12203c; outline-offset: 2px; }
 
-/* Spelarnummer på ryggen, bara för att bilden ska likna den riktiga tröjan */
-.kit-number {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font: 900 33cqh/1 'Big Shoulders Display', 'Manrope', sans-serif;
-  letter-spacing: 0.02em;
-  opacity: 0.95;
-  pointer-events: none;
-  user-select: none;
-}
+/* Platsen ligger över en dekal som redan finns i bilden */
+.kit-zone--print { border-radius: 8% / 18%; }
+.kit-zone--print.is-free,
+.kit-zone--print[data-text] { background: #222d4b; }
 
 /* Text i platsen: "Ledig", partnerns namn eller besökarens eget namn */
 .kit-zone-label {
