@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- Preload LCP hero image -->
-<link rel="preload" as="image" href="assets/photos/Player-4-transparent.png" fetchpriority="high">
+<link rel="preload" as="image" href="assets/photos/player-4.webp" imagesrcset="assets/photos/player-4-mobile.webp 520w, assets/photos/player-4.webp 1100w" imagesizes="(max-width: 900px) 80vw, 45vw" fetchpriority="high">
 
 <title>Chalmers Hockey · Sponsra studenthockeyn</title>
     <link rel="icon" href="assets/logos/C-hockey_dark_RGB.ico" type="image/x-icon">
@@ -53,27 +53,30 @@ section{padding:var(--section-pad) 1.4rem}
 <link rel="preload" href="refinements.css?v=6" as="style">
 <link rel="stylesheet" href="refinements.css?v=6">
 <link rel="stylesheet" href="calculator.css?v=2">
+<!-- Layout- och mobilfixar (dec 2026). Laddas sist så att de vinner över äldre regler. -->
+<link rel="stylesheet" href="layout.css?v=2">
 
 <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://reisky17-svg.github.io/Chalmers-Hockey-SponsorSite/">
+<meta property="og:url" content="https://sponsra.chalmershockey.se/">
 <meta property="og:title" content="Chalmers Hockey · Sponsra studenthockeyn">
-<meta property="og:description" content="2,4 miljoner organiska visningar på TikTok och Instagram. 0 kr i annonsbudget. Sponsorpaket 26/27 från 5 000 kr — 24x billigare än TikTok Ads.">
-<meta property="og:image" content="https://reisky17-svg.github.io/Chalmers-Hockey-SponsorSite/assets/og-image.jpg">
+<meta property="og:description" content="Sponsra Chalmers Blue McRangers, studenthockeylaget från Chalmers som spelar i SUHL. Ni syns på matchstället, i våra kanaler och bland Chalmersstudenter. Sponsorpaket 26/27.">
+<meta property="og:image" content="https://sponsra.chalmershockey.se/assets/og-image.jpg">
 <meta property="og:image:alt" content="Chalmers Blue McRangers firar medaljer i SUHL">
 <meta property="og:site_name" content="Chalmers Hockey">
 <meta property="og:locale" content="sv_SE">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://reisky17-svg.github.io/Chalmers-Hockey-SponsorSite/">
+<meta name="twitter:url" content="https://sponsra.chalmershockey.se/">
 <meta name="twitter:title" content="Chalmers Hockey · Sponsra studenthockeyn">
-<meta name="twitter:description" content="2,4 miljoner organiska visningar. 0 kr i annonsbudget. Sponsorpaket 26/27 från 5 000 kr.">
-<meta name="twitter:image" content="https://reisky17-svg.github.io/Chalmers-Hockey-SponsorSite/assets/og-image.jpg">
+<meta name="twitter:description" content="Sponsra studenthockeylaget från Chalmers. Sponsorpaket 26/27.">
+<meta name="twitter:image" content="https://sponsra.chalmershockey.se/assets/og-image.jpg">
 <meta name="twitter:image:alt" content="Chalmers Blue McRangers firar medaljer i SUHL">
 
 <!-- Additional SEO -->
-<meta name="description" content="Chalmers Blue McRangers — Göteborgs näst äldsta ishockeyförening. 2,4M+ organiska visningar på TikTok/Instagram. Sponsorpaket 26/27 med priser från 5 000 kr/år.">
+<meta name="description" content="Chalmers Blue McRangers är Göteborgs näst äldsta ishockeyförening, grundad 1943, och spelar i Svenska Universitetshockeyligan. Här ser ni sponsorpaketen för 26/27.">
+<link rel="canonical" href="https://sponsra.chalmershockey.se/">
 <meta name="keywords" content="sponsring, ishockey, Chalmers, SUHL, studenthockey, Göteborg, marknadsföring, varumärkesexponering">
 <meta name="author" content="Chalmers Blue McRangers">
 </head>
@@ -93,8 +96,12 @@ section{padding:var(--section-pad) 1.4rem}
       <li><a href="#calc">Kalkylator</a></li>
       <li><a href="#partners">Partners</a></li>
     </ul>
-    <a href="https://chalmershockey.se/" class="nav-cta nav-cta--secondary" target="_blank" rel="noopener noreferrer">Vår hemsida</a>
-    <a href="#contact" class="nav-cta">Hör av dig</a>
+    <div class="nav-right">
+      <a href="https://www.instagram.com/chalmershockey/" class="nav-social" target="_blank" rel="noopener" aria-label="Chalmers Hockey på Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1C2.6 9.9 2.6 10.3 2.6 12s0 2.1.1 3.3c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4C15.5 4 15.1 4 12 4zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2zm5.1-9.4a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3z"/></svg></a>
+      <a href="https://www.tiktok.com/@chalmershockey" class="nav-social" target="_blank" rel="noopener" aria-label="Chalmers Hockey på TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.6 2h-3.3v13.3a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.6 1.5V6.8a4.6 4.6 0 0 1-4.6-4.6z"/></svg></a>
+      <a href="https://chalmershockey.se/" class="nav-cta nav-cta--secondary nav-cta--site" target="_blank" rel="noopener noreferrer">Klubbens hemsida</a>
+      <a href="#contact" class="nav-cta">Kontakta oss</a>
+    </div>
   </div>
 </nav>
 
@@ -117,19 +124,22 @@ section{padding:var(--section-pad) 1.4rem}
         <span class="eyebrow" style="margin-bottom: 0;">Sponsorpaket 26/27</span>
       </div>
       <h1 class="display fade-in d1">
-        Vi tar<br class="hero-br-mob"> studenthockeyn<br class="hero-br-mob"> <span class="accent" style="height: 89px; padding: 0px 9px 4px">framåt.</span>
-        <span class="hero-since">Sedan 40-talet.</span>
+        Vi tar<br class="hero-br-mob"> studenthockeyn<br class="hero-br-mob"> <span class="accent">framåt.</span>
+        <span class="hero-since">Sedan 1943.</span>
       </h1>
-      <p class="lead fade-in d2">Chalmers Blue McRangers är Göteborgs näst äldsta ishockeyförening — drivs av studenter som brinner för hockey, gemenskap och att göra universitetsidrottten tillgänglig för fler. 
-Vi spelar i SUHL, en av Sveriges snabbast växande ligor — och det här är bara början på något stort. Som sponsor stöttar du studentidrotten, blivande ingenjörer och en föreningskultur, samtidigt som ni får exponering mot över 2,4 miljoner människor.</p>
+      <p class="lead fade-in d2">Vi är Chalmers studenthockeylag och spelar i Svenska Universitetshockeyligan. Som partner syns ni på matchstället, i våra kanaler och på läktaren, och ni gör det möjligt för studenter att fortsätta spela hockey.</p>
       <div class="fade-in d3 hero-ctas">
-        <a href="#calc" class="btn-primary">Se hur du kan stötta oss →</a>
-        <a href="#paket" class="btn-ghost">Se lediga zoner</a>
+        <a href="#paket" class="btn-primary">Se lediga platser →</a>
+        <a href="#calc" class="btn-ghost">Räkna på ett paket</a>
       </div>
       <div class="hero-stats fade-in d3" aria-label="Snabbfakta">
         <div class="hero-stat">
-          <div class="hero-stat-num">2,4<span class="unit">M+</span></div>
-          <div class="hero-stat-label">organisk räckvidd 12 mån</div>
+          <div class="hero-stat-num">1943</div>
+          <div class="hero-stat-label">grundad</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">2<span class="unit">×</span></div>
+          <div class="hero-stat-label">SUHL-mästare</div>
         </div>
         <div class="hero-stat">
           <div class="hero-stat-num">53</div>
@@ -140,7 +150,7 @@ Vi spelar i SUHL, en av Sveriges snabbast växande ligor — och det här är ba
   </div>
   <div class="hero-visual fade-in d2" aria-hidden="true">
     <div class="hero-player-wrap">
-      <img class="hero-player" src="assets/photos/Player-4-transparent.png" alt="Chalmers Hockey-spelare" width="2812" height="3892" fetchpriority="high" decoding="async">
+      <img class="hero-player" src="assets/photos/player-4.webp" srcset="assets/photos/player-4-mobile.webp 520w, assets/photos/player-4.webp 1100w" sizes="(max-width: 900px) 80vw, 45vw" alt="Chalmers Hockey-spelare" width="1100" height="1246" fetchpriority="high" decoding="async">
     </div>
   </div>
   <div class="hero-suhl hero-suhl--right" aria-label="Svenska Universitetshockeyligan">
@@ -153,25 +163,25 @@ Vi spelar i SUHL, en av Sveriges snabbast växande ligor — och det här är ba
   <div class="container">
     <div class="support-grid">
       <div class="support-image reveal">
-        <img src="assets/photos/Laget-glada-fleraspelare.png" alt="Chalmers Blue McRangers firar" width="1200" height="800" loading="lazy" decoding="async" style="object-fit: cover; aspect-ratio: 4/3; object-position: center 10%;">
+        <img src="assets/photos/laget-glada.webp" alt="Chalmers Blue McRangers firar" width="1400" height="875" loading="lazy" decoding="async" style="object-fit: cover; aspect-ratio: 4/3; object-position: center 10%;">
       </div>
       <div class="support-text reveal">
         <span class="eyebrow">Det är dem ni stöttar.</span>
         <h2>Studenter som <span class="accent">vinner.</span></h2>
         <p class="support-lead">
-          Studenter som balanserar heltidsstudier med idrott.
+          Heltidsstudier på dagarna, hockey på kvällarna.
         </p>
         <p class="support-body">
-          Ert varumärke på matchstället syns i varje hemmamatch, varje highlight-klipp och varje lagfoto. Ni är inte bara med på resan — ni blir en del av historien.
+          Laget drivs helt ideellt av studenter. Sponsorpengarna går till det som kostar mest: istider, resor till bortamatcher runt om i Sverige och domararvoden. Ert varumärke följer med på isen och i det vi publicerar.
         </p>
         <div class="support-stats merit-grid">
           <div class="merit-box">
-            <strong>SUHL Guld</strong>
-            <span>2023, 2024</span>
+            <strong>SUHL-guld</strong>
+            <span>2023 · 2024</span>
           </div>
           <div class="merit-box">
-            <strong>SUHL Brons</strong>
-            <span>2025, 2026</span>
+            <strong>SUHL-brons</strong>
+            <span>2025 · 2026</span>
           </div>
         </div>
       </div>
@@ -589,17 +599,17 @@ Vi spelar i SUHL, en av Sveriges snabbast växande ligor — och det här är ba
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">I gott sällskap</span>
-      <h2>Företag som redan stöttar oss.</h2>
+      <h2>Företag som redan är med.</h2>
     </div>
     <div class="partners-grid reveal">
-      <div class="partner-card" title="Sano Marin · Rygg (D)"><img src="assets/logos/sano.png" alt="Sano Marin" width="3044" height="677" loading="lazy" decoding="async"></div>
-      <div class="partner-card" title="Joluca · Bröst sida (E)"><img src="assets/logos/joluca.png" alt="Joluca" width="735" height="228" loading="lazy" decoding="async"></div>
-      <div class="partner-card" title="Aros · Stödpartner"><img src="assets/logos/aros.png" alt="Aros" width="1717" height="570" loading="lazy" decoding="async"></div>
-      <div class="partner-card" title="Nivåbyggen · Stödpartner"><img src="assets/logos/nivabyggen.png" alt="Nivåbyggen" width="1920" height="552" loading="lazy" decoding="async"></div>
-      <div class="partner-card" title="Löfbergs · Stödpartner"><img src="assets/logos/lofbergs-cropped.png" alt="Löfbergs" width="991" height="369" loading="lazy" decoding="async"></div>
-      <div class="partner-card partner-card--color" title="EY · Stödpartner"><img src="assets/logos/EY.png" alt="EY" width="1644" height="1696" loading="lazy" decoding="async"></div>
-      <div class="partner-card" title="Sejfa · Stödpartner"><img src="assets/logos/Sejfa.png" alt="Sejfa" width="332" height="148" loading="lazy" decoding="async"></div>
-      <div class="partner-card partner-card--color" title="Horda Stans AB · Stödpartner"><img src="assets/logos/horda-stans.png" alt="Horda Stans AB" width="361" height="124" loading="lazy" decoding="async"></div>
+      <div class="partner-card partner-card--main" title="Sejfa · Huvudsponsor"><img src="assets/logos/Sejfa.png" alt="Sejfa" width="332" height="148" loading="lazy" decoding="async"></div>
+      <div class="partner-card" title="Sano Marin · Partner"><img src="assets/logos/sano.png" alt="Sano Marin" width="3044" height="677" loading="lazy" decoding="async"></div>
+      <div class="partner-card" title="Joluca · Partner"><img src="assets/logos/joluca.png" alt="Joluca" width="735" height="228" loading="lazy" decoding="async"></div>
+      <div class="partner-card" title="Aros · Partner"><img src="assets/logos/aros.png" alt="Aros" width="1717" height="570" loading="lazy" decoding="async"></div>
+      <div class="partner-card" title="Nivåbyggen · Partner"><img src="assets/logos/nivabyggen.png" alt="Nivåbyggen" width="1920" height="552" loading="lazy" decoding="async"></div>
+      <div class="partner-card" title="Löfbergs · Partner"><img src="assets/logos/lofbergs-cropped.png" alt="Löfbergs" width="991" height="369" loading="lazy" decoding="async"></div>
+      <div class="partner-card partner-card--color" title="EY · Partner"><img src="assets/logos/EY.png" alt="EY" width="1644" height="1696" loading="lazy" decoding="async"></div>
+      <div class="partner-card partner-card--color" title="Horda Stans AB · Partner"><img src="assets/logos/horda-stans.png" alt="Horda Stans AB" width="361" height="124" loading="lazy" decoding="async"></div>
       <a href="#contact" class="partner-card partner-card--tease" title="Bli nästa partner 26/27" onclick="event.preventDefault(); openContactModal('partner')">
         <span class="tease-plus" aria-hidden="true">+</span>
         <span class="tease-label">Bli nästa<br>partner</span>
@@ -612,25 +622,32 @@ Vi spelar i SUHL, en av Sveriges snabbast växande ligor — och det här är ba
 <section class="contact-section" id="contact">
   <div class="container">
     <span class="eyebrow">Nästa steg</span>
-    <h2>Vill du vara <span class="accent">med</span>?</h2>
+    <h2>Vill ni vara <span class="accent">med</span>?</h2>
     <p class="lead">
-      Vi är ett gäng studenter som driver en hockeyklubb på fritiden. Skicka ett mail så förklarar vi vad vi gör, vad ni får, och varför priset funkar.
+      Hör av er så tar vi ett kort möte. Vi berättar vad som är ledigt, vad det kostar och vad vi kan hitta på tillsammans. Svaret kommer från en student i sponsorgruppen, inte från en säljavdelning.
     </p>
     <div class="contact-grid">
-      <a href="#" class="btn-primary" onclick="event.preventDefault(); openContactModal('contact')">📩 chalmershockey@gmail.com</a>
+      <a href="#" class="btn-primary" onclick="event.preventDefault(); openContactModal('contact')">Skicka en förfrågan</a>
+      <a href="mailto:chalmershockey@gmail.com" class="btn-ghost contact-mail">chalmershockey@gmail.com</a>
     </div>
-    <div class="contact-info">
-      <span><a href="https://www.tiktok.com/@chalmershockey" target="_blank" rel="noopener">TikTok</a></span>
-      <span><a href="https://www.instagram.com/chalmershockey" target="_blank" rel="noopener">Instagram</a></span>
-      <span style="color:var(--text);font-weight:600">Slottsskogsrinken, Göteborg</span>
-    </div>
+    <ul class="social-links" aria-label="Följ Chalmers Hockey">
+      <li><a href="https://www.instagram.com/chalmershockey/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1C2.6 9.9 2.6 10.3 2.6 12s0 2.1.1 3.3c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4C15.5 4 15.1 4 12 4zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2zm5.1-9.4a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3z"/></svg><span>Instagram</span><small>@chalmershockey</small></a></li>
+      <li><a href="https://www.tiktok.com/@chalmershockey" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.6 2h-3.3v13.3a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.6 1.5V6.8a4.6 4.6 0 0 1-4.6-4.6z"/></svg><span>TikTok</span><small>@chalmershockey</small></a></li>
+      <li><a href="https://chalmershockey.se/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-9 9h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>Hemsida</span><small>chalmershockey.se</small></a></li>
+    </ul>
+    <p class="contact-home">Hemmamatcher i Slottsskogens ishall och på Frölundaborg, Göteborg</p>
   </div>
 </section>
 
 <footer>
   <div class="footer-logo"></div>
   <div class="footer-text">
-    © Chalmers Blue McRangers · Sponsringsdashboard 26/27
+    © Chalmers Blue McRangers · Sponsorpaket 26/27
+  </div>
+  <div class="footer-links">
+    <a href="https://www.instagram.com/chalmershockey/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.tiktok.com/@chalmershockey" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://chalmershockey.se/" target="_blank" rel="noopener">chalmershockey.se</a>
   </div>
 </footer>
 
