@@ -89,6 +89,8 @@
 }
 .calc-option.is-over .co-price { color: var(--muted); }
 .co-price { text-align: right; }
+.co-once { display: block; font-size: 0.68rem; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.calc-split { font-size: 0.85rem; color: var(--text); margin: 1rem 0 0; line-height: 1.45; }
 .co-over { display: block; font-size: 0.68rem; font-weight: 600; color: var(--amber); white-space: nowrap; }
 .calc-option.is-locked { cursor: default; }
 .calc-option.is-locked:hover { border-color: var(--red-2); }

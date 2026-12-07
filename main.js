@@ -14,7 +14,7 @@ const PACKAGES = {
   pos_Panna: { id:'pos_Panna', cat:'hjalm', letter:'I', name:'Hjälm panna', place:'Mitt på hjälmens panna', desc:'Placering mitt på hjälmens panna. Mycket synlig i närbilder, lagfoton och videointervjuer.', price:10000, status:'taken', takenBy:'SUHL', until:'våren 2027' },
   pos_Sida: { id:'pos_Sida', cat:'hjalm', letter:'J', name:'Hjälm sida', place:'På hjälmens båda sidor', desc:'Placering på hjälmens sida. Syns bra från profilen vid spel och i rinken.', price:8000, status:'taken', takenBy:'Horda Stans AB', until:'våren 2027' },
   bas: { id:'bas', cat:'annat', name:'Baspaket', desc:'Er logga på våra matchposters (digitala och tryckta, uppsatta på campus) och synlighet i våra digitala kanaler.', price:5000, status:'free' },
-  traning: { id:'traning', cat:'annat', name:'Träningströja', desc:'Logga stort på magen. Tröjorna används på varje träning och vid uppvärmning inför SUHL-matcher, i minst tre säsonger.', price:20000, status:'free' },
+  traning: { id:'traning', cat:'annat', name:'Träningströja', desc:'Logga stort på magen. Tröjorna används på varje träning och vid uppvärmning inför SUHL-matcher. Ni betalar en gång och syns i tre säsonger.', price:20000, status:'free' },
   fysisk: { id:'fysisk', cat:'annat', name:'Fysisk på match', desc:'Eget område på en hemmamatch för till exempel produktvisning, smakprov eller tävlingar. Pris per match.', price:3000, status:'free' },
   digital: { id:'digital', cat:'annat', name:'Digitalt inlägg', desc:'Ett sponsrat inlägg på Instagram eller TikTok. Innehållet tar vi fram tillsammans med er.', price:2500, status:'free' },
 };
@@ -180,7 +180,8 @@ function openContactModal(context, posId) {
       subjectLine = `Intresseanmälan sponsring – ${total} kr`;
       messagePre = 'Hej! Vi är intresserade av följande paket för säsongen 26/27:\n'
         + sum.lines.map(l => '- ' + l.label + ' (' + l.price.toLocaleString('sv-SE') + ' kr)').join('\n')
-        + `\n\nTotalt: ${total} kr.\n`
+        + `\n\nTotalt: ${total} kr`
+        + (sum.once ? ` första säsongen, varav ${sum.once.toLocaleString('sv-SE')} kr är en engångskostnad för träningströjan.\n` : ' per säsong.\n')
         + (sum.goalLabel ? `Mål: ${sum.goalLabel}.\n` : '')
         + (sum.budget ? `Budget: ${sum.budget.toLocaleString('sv-SE')} kr.\n` : '')
         + (sum.link ? `Länk till paketet: ${sum.link}\n` : '')

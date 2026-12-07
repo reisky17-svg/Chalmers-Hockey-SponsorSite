@@ -10,7 +10,9 @@ const CALC_CONFIG = {
   basRequired: true,
   // Max antal matcher med fysisk närvaro = antal hemmamatcher per säsong.
   maxMatches: 4,
-  maxPosts: 10
+  maxPosts: 10,
+  // Träningströjan betalas en gång och gäller tre säsonger (Elliot, dec 2026).
+  traningSeasons: 3
 };
 
 /* Startförslag per mål. FÖRSLAG från kalkylatorn, inte bestämda paket. */
@@ -46,7 +48,7 @@ function calcLines(){
   freeZones().forEach(z => {
     if (calcState.zones.has(z.id)) lines.push({ key: z.id, label: zoneLabel(z), price: z.price });
   });
-  if (calcState.traning) lines.push({ key: 'traning', label: PACKAGES.traning.name, price: PACKAGES.traning.price });
+  if (calcState.traning) lines.push({ key: 'traning', label: `${PACKAGES.traning.name} · engångskostnad`, price: PACKAGES.traning.price, once: true });
   if (calcState.matches > 0) {
     lines.push({ key: 'matches', label: `${PACKAGES.fysisk.name} × ${calcState.matches}`, price: PACKAGES.fysisk.price * calcState.matches });
   }
@@ -73,7 +75,8 @@ function getCalcSummary(){
   const lines = calcLines();
   const total = lines.reduce((s, l) => s + l.price, 0);
   const preset = CALC_PRESETS[calcState.goal];
-  return { lines, total, budget: calcState.budget, goalLabel: preset ? preset.label : '', link: calcLink() };
+  const once = lines.filter(l => l.once).reduce((s, l) => s + l.price, 0);
+  return { lines, total, once, perSeason: total - once, budget: calcState.budget, goalLabel: preset ? preset.label : '', link: calcLink() };
 }
 window.getCalcSummary = getCalcSummary;
 
@@ -131,7 +134,7 @@ function renderOptions(){
       <label class="calc-option ${calcState.traning ? 'is-on' : ''} ${noFit(PACKAGES.traning.price, calcState.traning) ? 'is-over' : ''}">
         <input type="checkbox" data-opt="traning" ${calcState.traning ? 'checked' : ''}>
         <span class="co-main"><span class="co-name">${PACKAGES.traning.name}</span><span class="co-desc">${PACKAGES.traning.desc}</span></span>
-        <span class="co-price tnum">${sek(PACKAGES.traning.price)}${fitTag(noFit(PACKAGES.traning.price, calcState.traning))}</span>
+        <span class="co-price tnum">${sek(PACKAGES.traning.price)}<small class="co-once">en gång</small>${fitTag(noFit(PACKAGES.traning.price, calcState.traning))}</span>
       </label>
       <div class="calc-option calc-option--qty ${calcState.matches ? 'is-on' : ''}">
         <span class="co-main"><span class="co-name">${PACKAGES.fysisk.name}</span><span class="co-desc">${PACKAGES.fysisk.desc}</span></span>
@@ -148,14 +151,14 @@ function renderOptions(){
 function renderSummary(){
   const el = document.getElementById('calc-result');
   if (!el) return;
-  const { lines, total } = getCalcSummary();
+  const { lines, total, once, perSeason } = getCalcSummary();
 
   el.innerHTML = `
     <div class="result-header">
       <h3>Ert paket</h3>
       <div class="result-price">
         <div class="amount tnum">${total.toLocaleString('sv-SE')}</div>
-        <div class="per">kr / säsong</div>
+        <div class="per">${once ? 'kr första säsongen' : 'kr / säsong'}</div>
       </div>
     </div>
     <ul class="result-items">
@@ -165,6 +168,7 @@ function renderSummary(){
         ${l.locked ? '<span class="ri-spacer" aria-hidden="true"></span>' : `<button type="button" class="ri-remove" data-remove="${l.key}" aria-label="Ta bort ${l.label}">×</button>`}
       </li>`).join('')}
     </ul>
+    ${once ? `<p class="calc-split">Träningströjan betalas en gång och gäller ${CALC_CONFIG.traningSeasons} säsonger. Resten av paketet kostar <strong class="tnum">${sek(perSeason)}</strong> per säsong.</p>` : ''}
     ${lines.length === 1 ? '<p class="calc-empty">Lägg till en plats på matchstället, matcher eller inlägg för att bygga vidare.</p>' : ''}
     <p class="calc-note">Priserna gäller säsongen 26/27. Platser på matchstället är exklusive tryckkostnad. Paketet är en förfrågan, vi bekräftar innehåll och tillgänglighet när vi hörs.</p>
     <button type="button" class="btn-primary calc-cta" onclick="openContactModal('calculator')">Skicka förfrågan med det här paketet →</button>
