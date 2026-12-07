@@ -126,9 +126,8 @@
 
 .clips-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
-  max-width: 960px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 .clip { display: flex; flex-direction: column; min-width: 0; }
 .clip-media {
@@ -156,8 +155,28 @@
 
 .clips-cta { margin-top: 3rem; }
 
+/* Publik */
+.rx-audience { margin: 0 0 2rem; }
+.rx-audience-title {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  margin: 0 0 0.9rem;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem;
+}
+.rx-bars { display: grid; gap: 0.55rem; }
+.rx-bar { display: grid; grid-template-columns: 6.5rem 1fr 3rem; align-items: center; gap: 0.75rem; font-size: 0.85rem; }
+.rx-bar-label { color: var(--muted); }
+.rx-bar-track { height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+.rx-bar-track span { display: block; height: 100%; background: var(--red-2); border-radius: 3px; }
+.rx-bar-val { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; text-align: right; }
+.rx-audience-note { font-size: 0.8rem; color: var(--muted-2); margin: 0.75rem 0 0; }
+
 /* ---------- Surfplatta ---------- */
 @media (max-width: 960px) {
+  .clips-row { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
   .rx-layout { grid-template-columns: 1fr; }
   .rx-figure { order: -1; }
   .rx-figure img { max-width: 360px; margin: 0 auto; }
