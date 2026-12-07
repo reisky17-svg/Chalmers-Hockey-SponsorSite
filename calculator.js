@@ -8,8 +8,8 @@
 const CALC_CONFIG = {
   // Baspaketet ingår i alla sponsringsmodeller (sponsorbroschyren).
   basRequired: true,
-  // Max antal hemmamatcher med fysisk närvaro. [PLATSHÅLLARE: antal hemmamatcher 26/27]
-  maxMatches: 8,
+  // Max antal matcher med fysisk närvaro = antal hemmamatcher per säsong.
+  maxMatches: 4,
   maxPosts: 10
 };
 
