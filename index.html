@@ -55,7 +55,7 @@ section{padding:var(--section-pad) 1.4rem}
 <!-- Layout- och mobilfixar (dec 2026). Laddas sist så att de vinner över äldre regler. -->
 <link rel="stylesheet" href="layout.css?v=2">
 <!-- Räckvidd + klipp (dec 2026). -->
-<link rel="stylesheet" href="reach.css?v=1">
+<link rel="stylesheet" href="reach.css?v=2">
 
 <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
 <meta property="og:type" content="website">
@@ -424,14 +424,16 @@ section{padding:var(--section-pad) 1.4rem}
       </article>
 
       <article class="clip">
-        <div class="clip-media">
-          <video src="assets/videos/pulsen_på_festu.mp4" poster="assets/posters/festu.webp" muted loop playsinline controls preload="none" controlsList="nodownload nopictureinpicture" disablePictureInPicture></video>
+        <div class="clip-media clip-media--embed">
+          <!-- Inbäddad från TikTok (ingen egen videofil). Byt ID i båda länkarna för att byta klipp. -->
+          <iframe src="https://www.tiktok.com/player/v1/7687696130024443158?music_info=0&amp;description=0&amp;rel=0&amp;loop=1" title="Klipp från @chalmershockey på TikTok" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe>
         </div>
         <div class="clip-meta">
           <span class="clip-views"><span class="ph">[PLATSHÅLLARE]</span> visningar</span>
-          <span class="clip-period"><span class="ph">[PLATTFORM, PERIOD]</span></span>
+          <span class="clip-period"><span class="ph">[TikTok, PERIOD]</span></span>
         </div>
-        <h3 class="clip-title">Pulsen på FestU</h3>
+        <h3 class="clip-title"><span class="ph">[TITEL]</span></h3>
+        <a class="clip-link" href="https://www.tiktok.com/@chalmershockey/video/7687696130024443158" target="_blank" rel="noopener">Se på TikTok →</a>
       </article>
       <article class="clip">
         <div class="clip-media">

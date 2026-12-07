@@ -138,6 +138,8 @@
   background: var(--bg-2);
   border: 1px solid var(--border);
 }
+.clip-media iframe { display: block; width: 100%; height: 100%; border: 0; }
+.clip-title .ph { font-size: 0.8em; }
 .clip-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .clip-meta { display: flex; flex-direction: column; gap: 0.15rem; margin-top: 1rem; }
 .clip-views {
