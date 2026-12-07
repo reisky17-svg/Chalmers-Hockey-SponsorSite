@@ -126,8 +126,9 @@
 
 .clips-row {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 860px;
 }
 .clip { display: flex; flex-direction: column; min-width: 0; }
 .clip-media {
@@ -138,7 +139,6 @@
   background: var(--bg-2);
   border: 1px solid var(--border);
 }
-.clip-media iframe { display: block; width: 100%; height: 100%; border: 0; }
 .clip-title .ph { font-size: 0.8em; }
 .clip-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .clip-meta { display: flex; flex-direction: column; gap: 0.15rem; margin-top: 1rem; }
@@ -156,6 +156,12 @@
 .clip-link:hover { color: var(--text); }
 
 .clips-cta { margin-top: 3rem; }
+
+/* Liggande klipp (16:9) som eget, brett kort ovanför raden */
+.clip--wide { max-width: 860px; margin-bottom: 2.5rem; }
+.clip--wide .clip-media { aspect-ratio: 16 / 9; }
+.clip-wide-text { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.5rem 1.5rem; }
+.clip--wide .clip-views { font-size: 2.2rem; }
 
 /* Publik */
 .rx-audience { margin: 0 0 2rem; }
@@ -178,7 +184,6 @@
 
 /* ---------- Surfplatta ---------- */
 @media (max-width: 960px) {
-  .clips-row { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
   .rx-layout { grid-template-columns: 1fr; }
   .rx-figure { order: -1; }
   .rx-figure img { max-width: 360px; margin: 0 auto; }
@@ -208,4 +213,6 @@
   }
   .clips-row::-webkit-scrollbar { display: none; }
   .clip { flex: 0 0 72%; scroll-snap-align: start; }
+  .clip--wide { margin-bottom: 2rem; }
+  .clip--wide .clip-views { font-size: 1.7rem; }
 }

@@ -55,7 +55,7 @@ section{padding:var(--section-pad) 1.4rem}
 <!-- Layout- och mobilfixar (dec 2026). Laddas sist så att de vinner över äldre regler. -->
 <link rel="stylesheet" href="layout.css?v=2">
 <!-- Räckvidd + klipp (dec 2026). -->
-<link rel="stylesheet" href="reach.css?v=2">
+<link rel="stylesheet" href="reach.css?v=3">
 
 <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
 <meta property="og:type" content="website">
@@ -399,19 +399,20 @@ section{padding:var(--section-pad) 1.4rem}
       <p>Ett urval av det vi har publicerat. Mer finns på <a href="https://www.tiktok.com/@chalmershockey" target="_blank" rel="noopener">TikTok</a> och <a href="https://www.instagram.com/chalmershockey" target="_blank" rel="noopener">Instagram</a>.</p>
     </div>
 
-    <div class="clips-row">
-      <article class="clip">
-        <div class="clip-media clip-media--embed">
-          <!-- Inbäddad från TikTok (ingen egen videofil). Byt ID i båda länkarna för att byta klipp. -->
-          <iframe src="https://www.tiktok.com/player/v1/7687696130024443158?music_info=0&amp;description=0&amp;rel=0&amp;loop=1" title="Klipp från @chalmershockey på TikTok" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe>
-        </div>
+        <article class="clip clip--wide">
+      <div class="clip-media">
+        <video src="assets/videos/lagbild.mp4" poster="assets/posters/lagbild.webp" muted loop playsinline controls preload="none" controlsList="nodownload nopictureinpicture" disablePictureInPicture></video>
+      </div>
+      <div class="clip-wide-text">
         <div class="clip-meta">
           <span class="clip-views">ca 891 000 visningar</span>
           <span class="clip-period">TikTok, räknat t.o.m. 7 dec 2026</span>
         </div>
         <a class="clip-link" href="https://www.tiktok.com/@chalmershockey/video/7687696130024443158" target="_blank" rel="noopener">Se på TikTok →</a>
-      </article>
+      </div>
+    </article>
 
+    <div class="clips-row">
       <article class="clip">
         <div class="clip-media">
           <video src="assets/videos/Straff turre.mp4" poster="assets/posters/straff.webp" muted loop playsinline controls preload="none" controlsList="nodownload nopictureinpicture" disablePictureInPicture></video>
@@ -420,7 +421,6 @@ section{padding:var(--section-pad) 1.4rem}
           <span class="clip-views">ca 325 000 visningar</span>
           <span class="clip-period">TikTok, räknat t.o.m. 7 dec 2026</span>
         </div>
-        <h3 class="clip-title">Snyggast straff vinner</h3>
         <a class="clip-link" href="https://www.tiktok.com/@chalmershockey/video/7595553284216065302" target="_blank" rel="noopener">Se på TikTok →</a>
       </article>
 
@@ -432,7 +432,6 @@ section{padding:var(--section-pad) 1.4rem}
           <span class="clip-views">ca 65 000 visningar</span>
           <span class="clip-period">TikTok, räknat t.o.m. 7 dec 2026</span>
         </div>
-        <h3 class="clip-title">Coach Simonsson</h3>
         <a class="clip-link" href="https://www.tiktok.com/@chalmershockey/video/7580418678504705302" target="_blank" rel="noopener">Se på TikTok →</a>
       </article>
 
@@ -444,7 +443,6 @@ section{padding:var(--section-pad) 1.4rem}
           <span class="clip-views">ca 45 000 visningar</span>
           <span class="clip-period">TikTok, räknat t.o.m. 7 dec 2026</span>
         </div>
-        <h3 class="clip-title">Matchdag i Lund</h3>
         <a class="clip-link" href="https://www.tiktok.com/@chalmershockey/video/7561127130462014742" target="_blank" rel="noopener">Se på TikTok →</a>
       </article>
     </div>
