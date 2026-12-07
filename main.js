@@ -3,16 +3,16 @@
    Status (free/taken) styr både tröjkartan och kalkylatorn.
    ============================================================ */
 const PACKAGES = {
-  pos_A: { id:'pos_A', cat:'troja', letter:'A', name:'Byxor fram', desc:'Tydlig placering framsidan av låren. Stark visuell närvaro vid spel och i media.', price:15000, status:'taken', takenBy:'Löfbergs och Aros', until:'2027' },
-  pos_B: { id:'pos_B', cat:'troja', letter:'B', name:'Byxor bak', desc:'Baksidan av låren. Fångar blickar vid rörelse och spelvändningar.', price:10000, status:'free' },
-  pos_C: { id:'pos_C', cat:'troja', letter:'C', name:'Mage', desc:'Mitt på magen, längs hemmen. Mycket synlig i närbilder och intervjuer.', price:10000, status:'free' },
-  pos_D: { id:'pos_D', cat:'troja', letter:'D', name:'Rygg', desc:'Mellan skulderbladen, ovanför nummer. Premium-läge bakifrån vid målfiranden.', price:15000, status:'taken', takenBy:'Sano Marin och Nivåbyggen', until:'2027' },
-  pos_E: { id:'pos_E', cat:'troja', letter:'E', name:'Bröst sida', desc:'På båda sidor av bröstet. Ger bra exponering i närbilder och intervjuer.', price:10000, status:'taken', takenBy:'Joluca', until:'2027' },
-  pos_F: { id:'pos_F', cat:'troja', letter:'F', name:'Bröst', desc:'Den mest synliga ytan på tröjan — högt upp på bröstet, över klubbloggan.', price:15000, status:'taken', takenBy:'Sejfa', until:'våren 2028' },
-  pos_X: { id:'pos_X', cat:'troja', letter:'X', name:'Axlar', desc:'Båda axlar framifrån. Lågpris-alternativ med god exponering.', price:8000, status:'free' },
-  pos_H: { id:'pos_H', cat:'troja', letter:'H', name:'Armar', desc:'Högt på ärmen. Synlig i rörelse, sekundär plats till låg kostnad.', price:8000, status:'free' },
-  pos_Panna: { id:'pos_Panna', cat:'hjalm', letter:'I', name:'Hjälm panna', desc:'Placering mitt på hjälmens panna. Mycket synlig i närbilder, lagfoton och videointervjuer.', price:10000, status:'taken', takenBy:'SUHL', until:'våren 2027' },
-  pos_Sida: { id:'pos_Sida', cat:'hjalm', letter:'J', name:'Hjälm sida', desc:'Placering på hjälmens sida. Syns bra från profilen vid spel och i rinken.', price:8000, status:'taken', takenBy:'Horda Stans AB', until:'våren 2027' },
+  pos_A: { id:'pos_A', cat:'troja', letter:'A', name:'Byxor fram', place:'Framsidan av låren', desc:'Tydlig placering framsidan av låren. Stark visuell närvaro vid spel och i media.', price:15000, status:'taken', takenBy:'Löfbergs', until:'2027' },
+  pos_B: { id:'pos_B', cat:'troja', letter:'B', name:'Byxor bak', place:'Baksidan av låren', desc:'Baksidan av låren. Fångar blickar vid rörelse och spelvändningar.', price:10000, status:'free' },
+  pos_C: { id:'pos_C', cat:'troja', letter:'C', name:'Mage', place:'Lågt på tröjans framsida, mitt på magen', desc:'Mitt på magen, längs hemmen. Mycket synlig i närbilder och intervjuer.', price:10000, status:'free' },
+  pos_D: { id:'pos_D', cat:'troja', letter:'D', name:'Rygg', place:'Mellan skulderbladen, ovanför numret', desc:'Mellan skulderbladen, ovanför nummer. Premium-läge bakifrån vid målfiranden.', price:15000, status:'taken', takenBy:'Sano Marin', until:'2027' },
+  pos_E: { id:'pos_E', cat:'troja', letter:'E', name:'Bröst sida', place:'På båda sidor av bröstet', desc:'På båda sidor av bröstet. Ger bra exponering i närbilder och intervjuer.', price:10000, status:'taken', takenBy:'Joluca', until:'2027' },
+  pos_F: { id:'pos_F', cat:'troja', letter:'F', name:'Bröst', place:'Högt på bröstet, över klubbmärket', desc:'Den mest synliga ytan på tröjan — högt upp på bröstet, över klubbloggan.', price:15000, status:'taken', takenBy:'Sejfa', until:'våren 2028' },
+  pos_X: { id:'pos_X', cat:'troja', letter:'X', name:'Axlar', place:'Ovanpå båda axlarna', desc:'Båda axlar framifrån. Lågpris-alternativ med god exponering.', price:8000, status:'free' },
+  pos_H: { id:'pos_H', cat:'troja', letter:'H', name:'Armar', place:'Högt på båda ärmarna', desc:'Högt på ärmen. Synlig i rörelse, sekundär plats till låg kostnad.', price:8000, status:'free' },
+  pos_Panna: { id:'pos_Panna', cat:'hjalm', letter:'I', name:'Hjälm panna', place:'Mitt på hjälmens panna', desc:'Placering mitt på hjälmens panna. Mycket synlig i närbilder, lagfoton och videointervjuer.', price:10000, status:'taken', takenBy:'SUHL', until:'våren 2027' },
+  pos_Sida: { id:'pos_Sida', cat:'hjalm', letter:'J', name:'Hjälm sida', place:'På hjälmens båda sidor', desc:'Placering på hjälmens sida. Syns bra från profilen vid spel och i rinken.', price:8000, status:'taken', takenBy:'Horda Stans AB', until:'våren 2027' },
   bas: { id:'bas', cat:'annat', name:'Baspaket', desc:'Er logga på våra matchposters (digitala och tryckta, uppsatta på campus) och synlighet i våra digitala kanaler.', price:5000, status:'free' },
   traning: { id:'traning', cat:'annat', name:'Träningströja', desc:'Logga stort på magen. Tröjorna används på varje träning och vid uppvärmning inför SUHL-matcher, i minst tre säsonger.', price:20000, status:'free' },
   fysisk: { id:'fysisk', cat:'annat', name:'Fysisk på match', desc:'Eget område på en hemmamatch för till exempel produktvisning, smakprov eller tävlingar. Pris per match.', price:3000, status:'free' },
@@ -177,9 +177,15 @@ function openContactModal(context, posId) {
     const sum = (typeof getCalcSummary === 'function') ? getCalcSummary() : null;
     if (sum && sum.lines.length) {
       const total = sum.total.toLocaleString('sv-SE');
-      subjectLine = `Intresseanmälan sponsring – ${total} kr/år`;
-      messagePre = `Hej! Vi är intresserade av följande paket:\n${sum.lines.map(l => '- ' + l.label + ' (' + l.price.toLocaleString('sv-SE') + ' kr)').join('\n')}\n\nTotalt: ${total} kr/år.\n\n`;
-      contextLabel = `Ert paket · ${total} kr/år`;
+      subjectLine = `Intresseanmälan sponsring – ${total} kr`;
+      messagePre = 'Hej! Vi är intresserade av följande paket för säsongen 26/27:\n'
+        + sum.lines.map(l => '- ' + l.label + ' (' + l.price.toLocaleString('sv-SE') + ' kr)').join('\n')
+        + `\n\nTotalt: ${total} kr.\n`
+        + (sum.goalLabel ? `Mål: ${sum.goalLabel}.\n` : '')
+        + (sum.budget ? `Budget: ${sum.budget.toLocaleString('sv-SE')} kr.\n` : '')
+        + (sum.link ? `Länk till paketet: ${sum.link}\n` : '')
+        + '\n';
+      contextLabel = `Ert paket · ${total} kr`;
     }
   } else if (context === 'custom') {
     subjectLine = 'Skräddarsytt sponsringspaket – diskussion';
@@ -209,6 +215,7 @@ function openContactModal(context, posId) {
         <div class="cfm-eyebrow">Kontakta oss</div>
         <h2 id="cfm-title" class="cfm-title">Kom igång med er sponsring</h2>
         ${contextLabel ? `<div class="cfm-context-badge">${contextLabel}</div>` : ''}
+        ${(context === 'zone' && posId && PACKAGES[posId] && PACKAGES[posId].status === 'free' && typeof addZoneToCalc === 'function') ? `<button type="button" class="cfm-add-calc" onclick="closeContactModal(); addZoneToCalc('${posId}')">Lägg i kalkylatorn och bygg vidare →</button>` : ''}
       </div>
       ${zoneImgHtml}
     </div>

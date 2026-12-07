@@ -52,7 +52,7 @@ section{padding:var(--section-pad) 1.4rem}
 <link rel="stylesheet" href="main.css">
 <link rel="preload" href="refinements.css?v=6" as="style">
 <link rel="stylesheet" href="refinements.css?v=6">
-<link rel="stylesheet" href="calculator.css">
+<link rel="stylesheet" href="calculator.css?v=2">
 
 <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
 <meta property="og:type" content="website">
@@ -533,46 +533,17 @@ Vi spelar i SUHL, en av Sveriges snabbast växande ligor — och det här är ba
       <p>Bygg ert eget paket. Priset räknas ut direkt, och ni ser exakt vad som ingår.</p>
     </div>
 
-    <!-- ===== STATS PROOF — räckvidd innan kalkylatorn ===== -->
-    <div class="stats-proof reveal">
-      <div class="stats-proof-head">
-        <span class="stats-proof-eyebrow">Såhär stora är vi egentligen</span>
-        <span class="stats-proof-tag">Uppdaterad maj 2026</span>
-      </div>
-      <div class="stats-proof-grid">
-        <div class="sp-stat">
-          <div class="sp-num tnum">1,3<span class="sp-unit">M</span></div>
-          <div class="sp-label">TikTok-views<br>säsong 25/26</div>
-        </div>
-        <div class="sp-stat">
-          <div class="sp-num tnum">5K+</div>
-          <div class="sp-label">Följare kombinerat<br>TikTok + Instagram</div>
-        </div>
-        <div class="sp-stat">
-          <div class="sp-num tnum">383</div>
-          <div class="sp-label">Snittpublik<br>per match</div>
-        </div>
-        <div class="sp-stat">
-          <div class="sp-num tnum">642</div>
-          <div class="sp-label">Publikrekord<br>säsong 24/25</div>
-        </div>
-      </div>
-      <div class="stats-proof-foot">
-        Data: TikTok Analytics 25/26 · Instagram Insights maj 2026 · intern publikstatistik SUHL
-      </div>
-    </div>
-
     <div class="calc-wrapper calc2">
       <div class="calc-form reveal" id="calc-form">
         <div class="calc-step">
           <div class="step-label"><span class="step-num">1</span> Vad vill ni uppnå?</div>
-          <div class="step-hint">Välj ett startförslag och justera sedan fritt.</div>
-          <div class="chips calc-goals" id="calc-goals" role="radiogroup" aria-label="Vad vill ni uppnå?">
-            <button type="button" class="chip" role="radio" aria-checked="false" data-goal="rekrytera">Rekrytera studenter</button>
-            <button type="button" class="chip" role="radio" aria-checked="false" data-goal="varumarke">Bli kända på campus</button>
-            <button type="button" class="chip" role="radio" aria-checked="false" data-goal="lokalt">Sälja lokalt</button>
-            <button type="button" class="chip" role="radio" aria-checked="false" data-goal="eget">Bygga själva</button>
+          <div class="chips calc-goals" id="calc-goals" role="group" aria-label="Vad vill ni uppnå?">
+            <button type="button" class="chip" aria-pressed="false" data-goal="rekrytera">Rekrytera studenter</button>
+            <button type="button" class="chip" aria-pressed="false" data-goal="varumarke">Bli kända på campus</button>
+            <button type="button" class="chip" aria-pressed="false" data-goal="lokalt">Sälja lokalt</button>
+            <button type="button" class="chip" aria-pressed="false" data-goal="eget">Bygga själva</button>
           </div>
+          <div class="step-hint calc-goal-hint" id="calc-goal-hint"></div>
         </div>
 
         <div class="calc-step">
@@ -583,14 +554,15 @@ Vi spelar i SUHL, en av Sveriges snabbast växande ligor — och det här är ba
         <div class="calc-step">
           <div class="step-label"><span class="step-num">3</span> Har ni en budget? <span class="step-optional">valfritt</span></div>
           <div class="calc-budget">
-            <input type="number" inputmode="numeric" min="0" step="1000" id="calc-budget" class="select" placeholder="t.ex. 15 000" aria-label="Budget i kronor per år">
-            <span class="calc-budget-unit">kr / år</span>
+            <input type="text" inputmode="numeric" autocomplete="off" id="calc-budget" class="select" placeholder="t.ex. 15 000" aria-label="Budget i kronor per säsong" aria-describedby="calc-budget-status">
+            <span class="calc-budget-unit">kr / säsong</span>
           </div>
           <div class="calc-budget-status" id="calc-budget-status" aria-live="polite"></div>
         </div>
       </div>
 
-      <div class="calc-result reveal" id="calc-result" aria-live="polite"></div>
+      <div class="calc-result reveal" id="calc-result"></div>
+      <div class="calc-sr" id="calc-live" aria-live="polite"></div>
     </div>
 
     <div class="calc-mobilebar" id="calc-mobilebar" aria-hidden="true">
@@ -681,7 +653,7 @@ Vi spelar i SUHL, en av Sveriges snabbast växande ligor — och det här är ba
 </div>
 
 <script src="main.js"></script>
-<script src="calculator.js"></script>
+<script src="calculator.js?v=2"></script>
 <script src="refinements.js?v=4"></script>
 
 <!-- Cloudflare Web Analytics -->
