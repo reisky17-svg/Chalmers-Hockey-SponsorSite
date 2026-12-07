@@ -143,14 +143,28 @@
   opacity: 0.94;
   pointer-events: none;
 }
-.kit-zone--stack { flex-direction: column; gap: 10%; }
+.kit-zone--stack { flex-direction: column; gap: 7%; }
 .kit-zone--stack img { max-height: 45%; }
+
+/* Spelarnummer på ryggen, bara för att bilden ska likna den riktiga tröjan */
+.kit-number {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font: 900 33cqh/1 'Big Shoulders Display', 'Manrope', sans-serif;
+  letter-spacing: 0.02em;
+  opacity: 0.95;
+  pointer-events: none;
+  user-select: none;
+}
 
 /* Text i platsen: "Ledig", partnerns namn eller besökarens eget namn */
 .kit-zone-label {
   position: relative;
   white-space: nowrap;
-  font: 600 42cqh/1 'Manrope', system-ui, sans-serif;
+  font: 600 min(42cqh, 1.05rem)/1 'Manrope', system-ui, sans-serif;
   letter-spacing: 0.01em;
   transform-origin: center;
   pointer-events: none;
