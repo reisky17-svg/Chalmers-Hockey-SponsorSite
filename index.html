@@ -52,6 +52,7 @@ section{padding:var(--section-pad) 1.4rem}
 <link rel="stylesheet" href="main.css">
 <link rel="preload" href="refinements.css?v=6" as="style">
 <link rel="stylesheet" href="refinements.css?v=6">
+<link rel="stylesheet" href="calculator.css">
 
 <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
 <meta property="og:type" content="website">
@@ -529,7 +530,7 @@ Vi spelar i SUHL, en av Sveriges snabbast växande ligor — och det här är ba
     <div class="section-head reveal">
       <span class="eyebrow">Räkna ut priset</span>
       <h2>Vad det skulle kosta.</h2>
-      <p>Välj budget och hur ni vill synas. Vi visar vad ni får, vad räckvidden landar på, och hur priset jämför med betald annonsering.</p>
+      <p>Bygg ert eget paket. Priset räknas ut direkt, och ni ser exakt vad som ingår.</p>
     </div>
 
     <!-- ===== STATS PROOF — räckvidd innan kalkylatorn ===== -->
@@ -561,47 +562,40 @@ Vi spelar i SUHL, en av Sveriges snabbast växande ligor — och det här är ba
       </div>
     </div>
 
-    <div class="calc-wrapper">
-      <div class="calc-form reveal">
+    <div class="calc-wrapper calc2">
+      <div class="calc-form reveal" id="calc-form">
         <div class="calc-step">
-          <div class="step-label"><span class="step-num">1</span> Budget / år</div>
-          <div class="budget-grid" id="budget-grid">
-            <button class="budget-btn" data-budget="5000">5 000 kr</button>
-            <button class="budget-btn" data-budget="10000">10 000 kr</button>
-            <button class="budget-btn active" data-budget="15000">15 000 kr</button>
-            <button class="budget-btn" data-budget="20000">20 000 kr</button>
-            <button class="budget-btn" data-budget="30000">30 000+ kr</button>
+          <div class="step-label"><span class="step-num">1</span> Vad vill ni uppnå?</div>
+          <div class="step-hint">Välj ett startförslag och justera sedan fritt.</div>
+          <div class="chips calc-goals" id="calc-goals" role="radiogroup" aria-label="Vad vill ni uppnå?">
+            <button type="button" class="chip" role="radio" aria-checked="false" data-goal="rekrytera">Rekrytera studenter</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-goal="varumarke">Bli kända på campus</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-goal="lokalt">Sälja lokalt</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-goal="eget">Bygga själva</button>
           </div>
         </div>
+
         <div class="calc-step">
-          <div class="step-label"><span class="step-num">2</span> Vad är ert mål?</div>
-          <div class="step-hint">Hjälper oss skräddarsy förslag som matchar vad ni vill uppnå.</div>
-          <select class="select" id="audience-select" aria-label="Vad är ert mål?">
-            <option value="rekrytera">Rekrytera studenter (tech, ingenjör, ekonomi)</option>
-            <option value="ungdom">Nå ungdomar &amp; studenter i Göteborg</option>
-            <option value="varumarke">Varumärkesbygge — bli känt namn på campus</option>
-            <option value="forsaljning">Driva försäljning lokalt (mat, dryck, retail)</option>
-            <option value="b2b">B2B-synlighet mot framtida ingenjörer</option>
-            <option value="annat">Annat — vi har en specifik idé</option>
-          </select>
-          <div class="goal-custom-hint" id="goal-custom-hint" hidden>
-            Berätta gärna mer när du hör av dig — vi bygger gärna något skräddarsytt utanför våra standardpaket.
-          </div>
+          <div class="step-label"><span class="step-num">2</span> Sätt ihop paketet</div>
+          <div id="calc-options"></div>
         </div>
+
         <div class="calc-step">
-          <div class="step-label"><span class="step-num">3</span> Exponering · välj flera</div>
-          <div class="chips" id="exposure-chips">
-            <button class="chip active" data-exp="matchtroja">Matchtröja</button>
-            <button class="chip" data-exp="byxor">Byxöverdrag</button>
-            <button class="chip" data-exp="hjalm">Hjälm</button>
-            <button class="chip" data-exp="traningstroja">Träningströja</button>
-            <button class="chip" data-exp="fysisk">Fysisk marknadsföring</button>
-            <button class="chip active" data-exp="social">Inlägg sociala medier</button>
+          <div class="step-label"><span class="step-num">3</span> Har ni en budget? <span class="step-optional">valfritt</span></div>
+          <div class="calc-budget">
+            <input type="number" inputmode="numeric" min="0" step="1000" id="calc-budget" class="select" placeholder="t.ex. 15 000" aria-label="Budget i kronor per år">
+            <span class="calc-budget-unit">kr / år</span>
           </div>
+          <div class="calc-budget-status" id="calc-budget-status" aria-live="polite"></div>
         </div>
       </div>
 
-      <div class="calc-result reveal" id="calc-result"></div>
+      <div class="calc-result reveal" id="calc-result" aria-live="polite"></div>
+    </div>
+
+    <div class="calc-mobilebar" id="calc-mobilebar" aria-hidden="true">
+      <div class="cmb-total"><span class="cmb-label">Ert paket</span><span class="cmb-amount tnum" id="cmb-amount">0 kr</span></div>
+      <a href="#calc-result" class="btn-primary cmb-btn">Visa paketet</a>
     </div>
 
     <!-- ===== CUSTOM PACKAGE CALLOUT ===== -->
@@ -687,6 +681,7 @@ Vi spelar i SUHL, en av Sveriges snabbast växande ligor — och det här är ba
 </div>
 
 <script src="main.js"></script>
+<script src="calculator.js"></script>
 <script src="refinements.js?v=4"></script>
 
 <!-- Cloudflare Web Analytics -->
