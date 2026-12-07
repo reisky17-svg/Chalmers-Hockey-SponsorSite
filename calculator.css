@@ -117,18 +117,6 @@
   margin-left: 0.35rem;
   vertical-align: middle;
 }
-.co-letter {
-  display: inline-grid;
-  place-items: center;
-  width: 1.35rem;
-  height: 1.35rem;
-  border-radius: 5px;
-  background: var(--bg-3);
-  border: 1px solid var(--border-strong);
-  font-size: 0.72rem;
-  margin-right: 0.45rem;
-}
-
 /* ---------- Stepper ---------- */
 .calc-stepper {
   display: grid;

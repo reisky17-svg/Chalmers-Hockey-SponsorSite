@@ -2,7 +2,7 @@
    SPONSORKALKYLATOR 26/27
    Sponsorn bygger sitt paket själv. Priser och status kommer från
    PACKAGES i main.js, så kalkylatorn och tröjkartan visar alltid
-   samma lediga platser.
+   samma lediga platser. Platserna visas med namn, inte bokstäver.
    ============================================================ */
 
 const CALC_CONFIG = {
@@ -34,14 +34,17 @@ const sek = n => n.toLocaleString('sv-SE') + ' kr';
 const isZone = p => p.cat === 'troja' || p.cat === 'hjalm';
 const freeZones = () => Object.values(PACKAGES)
   .filter(p => isZone(p) && p.status === 'free')
-  .sort((a, b) => a.price - b.price || a.letter.localeCompare(b.letter));
+  .sort((a, b) => a.price - b.price || a.name.localeCompare(b.name, 'sv'));
 const takenZones = () => Object.values(PACKAGES).filter(p => isZone(p) && p.status !== 'free');
+// Platserna har inga bokstäver utåt. Nyckeln (H, X, Panna …) används bara i länkar och för bildfilen.
+const zoneKey = z => z.id.replace(/^pos_/, '');
+const zoneLabel = z => /^(Byxor|Hjälm)/.test(z.name) ? z.name : `Tröja · ${z.name}`;
 
 /* ---------- Beräkning ---------- */
 function calcLines(){
   const lines = [{ key: 'bas', label: PACKAGES.bas.name, price: PACKAGES.bas.price, locked: CALC_CONFIG.basRequired }];
   freeZones().forEach(z => {
-    if (calcState.zones.has(z.id)) lines.push({ key: z.id, label: `Zon ${z.letter} · ${z.name}`, price: z.price });
+    if (calcState.zones.has(z.id)) lines.push({ key: z.id, label: zoneLabel(z), price: z.price });
   });
   if (calcState.traning) lines.push({ key: 'traning', label: PACKAGES.traning.name, price: PACKAGES.traning.price });
   if (calcState.matches > 0) {
@@ -56,8 +59,8 @@ function calcLines(){
 /* Länk som öppnar sidan med samma paket förvalt. */
 function calcLink(){
   const q = new URLSearchParams();
-  const letters = freeZones().filter(z => calcState.zones.has(z.id)).map(z => z.letter);
-  if (letters.length) q.set('zon', letters.join(','));
+  const keys = freeZones().filter(z => calcState.zones.has(z.id)).map(zoneKey);
+  if (keys.length) q.set('plats', keys.join(','));
   if (calcState.traning) q.set('troja', '1');
   q.set('matcher', String(calcState.matches));
   q.set('inlagg', String(calcState.posts));
@@ -108,19 +111,19 @@ function renderOptions(){
     </div>
 
     <div class="calc-group">
-      <div class="cg-title">Logga på matchstället <a href="#paket" class="cg-link">Se zonerna på tröjan</a></div>
+      <div class="cg-title">Logga på matchstället <a href="#paket" class="cg-link">Se platserna</a></div>
       ${zones.length ? zones.map(z => {
         const on = calcState.zones.has(z.id);
         const over = noFit(z.price, on);
         return `
         <label class="calc-option calc-option--zone ${on ? 'is-on' : ''} ${over ? 'is-over' : ''}">
           <input type="checkbox" data-zone="${z.id}" ${on ? 'checked' : ''}>
-          <img class="co-thumb" src="assets/zones/${z.letter}.png" alt="" width="48" height="48" loading="lazy" decoding="async" onerror="this.remove()">
-          <span class="co-main"><span class="co-name"><span class="co-letter">${z.letter}</span>${z.name}</span><span class="co-desc">${z.place || z.desc}</span></span>
+          <img class="co-thumb" src="assets/zones/${zoneKey(z)}.png" alt="" width="48" height="48" loading="lazy" decoding="async" onerror="this.remove()">
+          <span class="co-main"><span class="co-name">${z.name}</span><span class="co-desc">${z.place || z.desc}</span></span>
           <span class="co-price tnum">${sek(z.price)}${fitTag(over)}</span>
         </label>`;
       }).join('') : '<p class="cg-empty">Alla platser på matchstället är bokade just nu. Hör av er så sätter vi er på väntelistan.</p>'}
-      ${taken.length ? `<p class="cg-taken">Redan bokade: ${taken.map(z => `${z.letter} ${z.name.toLowerCase()}`).join(', ')}.</p>` : ''}
+      ${taken.length ? `<p class="cg-taken">Redan bokade: ${taken.map(z => z.name.toLowerCase()).join(', ')}.</p>` : ''}
     </div>
 
     <div class="calc-group">
@@ -236,14 +239,14 @@ function applyPreset(goal){
   renderCalc();
 }
 
-/* Läs ett paket från adressen (?zon=H,X&troja=1&matcher=2&inlagg=3&budget=15000&mal=rekrytera). */
+/* Läs ett paket från adressen (?plats=H,X&troja=1&matcher=2&inlagg=3&budget=15000&mal=rekrytera). */
 function loadFromUrl(){
   const q = new URLSearchParams(location.search);
-  if (!['zon', 'troja', 'matcher', 'inlagg', 'budget', 'mal'].some(k => q.has(k))) return false;
+  if (!['plats', 'troja', 'matcher', 'inlagg', 'budget', 'mal'].some(k => q.has(k))) return false;
   const int = (k, max) => Math.max(0, Math.min(max, parseInt(q.get(k), 10) || 0));
   calcState.zones = new Set();
-  (q.get('zon') || '').split(',').map(s => s.trim().toUpperCase()).filter(Boolean).forEach(letter => {
-    const z = freeZones().find(f => f.letter === letter);
+  (q.get('plats') || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean).forEach(key => {
+    const z = freeZones().find(f => zoneKey(f).toLowerCase() === key);
     if (z) calcState.zones.add(z.id);
   });
   calcState.traning = q.get('troja') === '1';
@@ -258,7 +261,7 @@ function loadFromUrl(){
   return true;
 }
 
-/* Lägg till en zon från tröjkartan och scrolla till kalkylatorn. */
+/* Lägg till en plats från matchställets bild och scrolla till kalkylatorn. */
 function addZoneToCalc(posId){
   const p = PACKAGES[posId];
   if (!p || p.status !== 'free') return;
