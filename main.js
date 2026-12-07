@@ -332,7 +332,7 @@ function showTooltip(e, pos){
   const statusClass = p.status === 'free' ? 'free' : 'taken';
   const statusText = p.status === 'free' ? 'Ledig 26/27' : `Bokad av ${p.takenBy} t.o.m. ${p.until}`;
   tooltip.innerHTML = `
-    <div class="tt-title">${p.letter} — ${p.name}</div>
+    <div class="tt-title">${p.name}</div>
     <div class="tt-price">${p.price.toLocaleString('sv-SE')} kr / år</div>
     <div class="tt-status ${statusClass}">${statusText}</div>
     ${p.status === 'free' ? '<div class="tt-hint">Klicka för detaljer</div>' : ''}
@@ -388,7 +388,7 @@ function openModalForPosition(posId){
   } else {
     modalContent.innerHTML = `
       <div class="modal-eyebrow">Bokad position</div>
-      <h3>${p.letter} — ${p.name}</h3>
+      <h3>${p.name}</h3>
       <div class="modal-price">${p.price.toLocaleString('sv-SE')} kr / år</div>
       <div class="modal-taken-info">
         Bokad av <strong>${p.takenBy}</strong> med kontrakt t.o.m. <strong>${p.until}</strong>.
@@ -520,8 +520,8 @@ function openContactModal(context, posId) {
     const p = PACKAGES[posId];
     if (p) {
       subjectLine = `Förfrågan om ${p.name}`;
-      messagePre = `Hej! Vi är intresserade av sponsorpositionen ${p.letter} — ${p.name} (${p.price.toLocaleString('sv-SE')} kr/år).\n\n`;
-      contextLabel = `${p.letter} — ${p.name}`;
+      messagePre = `Hej! Vi är intresserade av platsen ${p.name} på matchstället (${p.price.toLocaleString('sv-SE')} kr/år).\n\n`;
+      contextLabel = p.name;
     }
   } else if (context === 'partner') {
     subjectLine = 'Partnerförfrågan – Chalmers Hockey 26/27';
@@ -532,7 +532,7 @@ function openContactModal(context, posId) {
   const ZONE_IMAGES = { C: 'assets/zones/C.png', F: 'assets/zones/F.png', X: 'assets/zones/X.png', B: 'assets/zones/B.png', H: 'assets/zones/H.png' };
   const zoneLetter = (context === 'zone' && posId && PACKAGES[posId]) ? PACKAGES[posId].letter : null;
   const zoneImgSrc = zoneLetter && ZONE_IMAGES[zoneLetter] ? ZONE_IMAGES[zoneLetter] : null;
-  const zoneImgHtml = zoneImgSrc ? `<img class="cfm-zone-image" src="${zoneImgSrc}" alt="Zon ${zoneLetter} på matchtröjan">` : '';
+  const zoneImgHtml = zoneImgSrc ? `<img class="cfm-zone-image" src="${zoneImgSrc}" alt="${PACKAGES[posId].name} på matchstället">` : '';
 
   body.innerHTML = `
     <div class="cfm-header">

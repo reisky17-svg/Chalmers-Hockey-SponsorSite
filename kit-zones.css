@@ -302,7 +302,7 @@
 .kit-list-head,
 .kit-row {
   display: grid;
-  grid-template-columns: 1.4rem minmax(0, 1.25fr) minmax(0, 0.9fr) minmax(0, 1.25fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr) minmax(0, 1.25fr);
   align-items: center;
   column-gap: 0.75rem;
   padding: 0 0.75rem;
@@ -341,11 +341,6 @@
 .kit-row.is-on {
   background: rgba(255, 255, 255, 0.07);
   box-shadow: inset 2px 0 0 var(--red);
-}
-.kit-letter {
-  color: var(--muted);
-  font-size: 0.8rem;
-  font-variant-numeric: tabular-nums;
 }
 .kit-name { font-weight: 600; }
 .kit-price { font-variant-numeric: tabular-nums; }
@@ -390,7 +385,7 @@
   .kit-try { flex-direction: column; align-items: stretch; gap: 0.5rem; }
   .kit-try input { flex: none; font-size: 1rem; } /* 16 px: ingen zoom i iOS */
   .kit-list-head,
-  .kit-row { padding: 0 0.35rem; column-gap: 0.5rem; grid-template-columns: 1.1rem minmax(0, 1.1fr) minmax(0, 0.95fr) minmax(0, 1.2fr); }
+  .kit-row { padding: 0 0.35rem; column-gap: 0.5rem; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.95fr) minmax(0, 1.2fr); }
   .kit-group { padding-left: 0.35rem; }
   .kit-foot { padding-left: 0.35rem; padding-right: 0.35rem; }
 }
