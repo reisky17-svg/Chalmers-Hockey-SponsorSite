@@ -6,7 +6,7 @@
    ============================================================ */
 
 const CALC_CONFIG = {
-  // Ingår Baspaketet alltid? (fråga till styrelsen, se PR)
+  // Baspaketet ingår i alla sponsringsmodeller (sponsorbroschyren).
   basRequired: true,
   // Max antal hemmamatcher med fysisk närvaro. [PLATSHÅLLARE: antal hemmamatcher 26/27]
   maxMatches: 8,
@@ -138,7 +138,7 @@ function renderSummary(){
     <ul class="result-items">
       ${lines.map(l => `<li><div class="name"><strong>${l.label}</strong></div><div class="price tnum">${sek(l.price)}</div></li>`).join('')}
     </ul>
-    <p class="calc-note">Priserna gäller säsongen 26/27. Paketet är en förfrågan, vi bekräftar innehåll och tillgänglighet när vi hörs.</p>
+    <p class="calc-note">Priserna gäller säsongen 26/27. Platser på matchstället är exklusive tryckkostnad. Paketet är en förfrågan, vi bekräftar innehåll och tillgänglighet när vi hörs.</p>
     <button type="button" class="btn-primary calc-cta" onclick="openContactModal('calculator')">Skicka förfrågan med det här paketet →</button>
   `;
 
