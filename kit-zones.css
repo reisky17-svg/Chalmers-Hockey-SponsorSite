@@ -198,9 +198,8 @@
 .kit-flip button.is-active { background: #12203c; color: #fff; }
 .kit-flip button:focus-visible { outline: 2px solid #12203c; outline-offset: 2px; }
 
-/* Hjälmens sidor sedda framifrån: märket följer hjälmens rundning */
-.kit-zone--side-l { transform: perspective(60cqw) rotateY(-38deg) rotate(-9deg); }
-.kit-zone--side-r { transform: perspective(60cqw) rotateY(38deg) rotate(9deg); }
+/* Loggor som ska synas i sina egna färger, inte som vitt tryck */
+.kit-zone--color img { filter: none; opacity: 1; }
 
 /* Text i platsen: "Ledig", partnerns namn eller besökarens eget namn */
 .kit-zone-label {
