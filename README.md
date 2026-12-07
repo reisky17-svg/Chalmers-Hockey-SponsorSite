@@ -34,6 +34,7 @@ Sidan har två primära mål:
 - Tröja, byxor och hjälm visas ett plagg i taget. Bokade platser visar partnerns logga, lediga har streckad ram.
 - Listan bredvid visar plats, pris per år och status. Välj en plats i bilden eller listan för att skicka en förfrågan eller ställa sig på väntelistan.
 - Besökaren kan skriva sitt företagsnamn och se det på de lediga platserna.
+- Hjälmen går att vrida med reglaget under bilden eller genom att dra i den. Bildrutorna ligger i `assets/kit/hjalm/` och är renderade från modellen i `tools/hjalm/` (se `LÄS MIG.md` där).
 - **Ändra en bokning:** sätt `status` och `takenBy` för platsen i `PACKAGES` i `main.js`. Sektionen läser därifrån. Lägg sedan partnerns logga i platsens knapp i `index.html` (`<button class="kit-zone" ...>`); tills dess visas namnet som text.
 - Filer: sektionen `#paket` i `index.html`, `kit-zones.css`, `kit-zones.js`, bilder i `assets/kit/`.
 

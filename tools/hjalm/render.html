@@ -1,0 +1,51 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:transparent">
+<canvas id="c"></canvas>
+<script type="module">
+import * as THREE from './node_modules/three/build/three.module.js';
+import { buildHelmet, buildEnvScene, shellPoint } from './helmet.js';
+const SIZE = +(new URLSearchParams(location.search).get('size') || 1400);
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(SIZE, SIZE, false); renderer.setClearColor(0x000000, 0);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.8;
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(buildEnvScene(), 0.03).texture;
+const key = new THREE.DirectionalLight(0xffffff, 0.9); key.position.set(0, 5, 6); scene.add(key);
+const helmet = buildHelmet(); scene.add(helmet);
+const cam = new THREE.PerspectiveCamera(22, 1, 0.1, 100);
+const CY = -0.33;
+cam.position.set(0, CY + 1.05, 9.6); cam.lookAt(0, CY, 0);
+window.renderAt = (deg) => { helmet.rotation.y = -deg * Math.PI / 180; helmet.updateMatrixWorld(true); renderer.render(scene, cam); return canvas.toDataURL('image/png'); };
+// Hörn för ett märke: mitt (phi, theta), halv bredd/höjd i modellens enheter
+window.quadAt = (deg, phi, th, hw, hh) => {
+  helmet.rotation.y = -deg * Math.PI / 180; helmet.updateMatrixWorld(true);
+  const c = shellPoint(phi, th, 0.012);
+  const e = 0.5;
+  const tu = shellPoint(phi + e, th, 0.012).sub(shellPoint(phi - e, th, 0.012)).normalize();
+  const tv = shellPoint(phi, th + e, 0.012).sub(shellPoint(phi, th - e, 0.012)).normalize();
+  const n = new THREE.Vector3().crossVectors(tu, tv).normalize();
+  tv.crossVectors(n, tu).normalize();
+  const toSurf = (p) => { // dra in hörnet mot ytan längs normalen
+    let best = p.clone();
+    return best;
+  };
+  const pts = [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([a, b]) => toSurf(c.clone().addScaledVector(tu, a * hw).addScaledVector(tv, b * hh)));
+  const out = pts.map(p => { const w = p.clone().applyMatrix4(helmet.matrixWorld).project(cam); return [(w.x + 1) / 2, (1 - w.y) / 2]; });
+  const nw = n.clone().transformDirection(helmet.matrixWorld);
+  const cw = c.clone().applyMatrix4(helmet.matrixWorld);
+  const facing = nw.dot(cam.position.clone().sub(cw).normalize());
+  return { q: out, facing };
+};
+window.camInfo = () => { cam.updateMatrixWorld(true); const m = new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); return { vp: m.elements, pos: cam.position.toArray() }; };
+window.markAt = (phi, th, hw, hh, off) => {
+  const c = shellPoint(phi, th, off), e = 0.5;
+  const tu = shellPoint(phi + e, th, off).sub(shellPoint(phi - e, th, off)).normalize();
+  let tv = shellPoint(phi, th + e, off).sub(shellPoint(phi, th - e, off)).normalize();
+  const n = new THREE.Vector3().crossVectors(tu, tv).normalize();
+  tv = new THREE.Vector3().crossVectors(n, tu).normalize();
+  const q = [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([a, b]) => c.clone().addScaledVector(tu, a * hw).addScaledVector(tv, b * hh).toArray());
+  return { q, n: n.toArray(), c: c.toArray() };
+};
+window.ready = true;
+</script>

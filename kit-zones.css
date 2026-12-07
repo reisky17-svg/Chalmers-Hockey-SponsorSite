@@ -155,6 +155,101 @@
   pointer-events: none;
 }
 
+/* ---------- Vridbar hjälm ---------- */
+.kit-stage.is-turn .kit-stage-inner { inset: 4% 6% 17%; }
+.kit-view--turn {
+  cursor: grab;
+  touch-action: pan-y;        /* dra i sidled vrider, i höjdled rullar sidan */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.kit-view--turn.is-dragging { cursor: grabbing; }
+.kit-view--turn.is-dragging .kit-zone { cursor: grabbing; }
+.kit-turn-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.kit-view--turn.is-live > img { visibility: hidden; }
+
+/* Märkena läggs ut på hjälmens yta av kit-zones.js */
+.kit-zone[data-mark] {
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.kit-zone[data-mark].is-away { visibility: hidden; }
+.kit-zone--decal.is-taken {
+  border-radius: 5% / 15%;
+  background: #0b0c10;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+.kit-zone--decal.is-taken img {
+  max-width: 86%;
+  max-height: 72%;
+  filter: none;
+  opacity: 1;
+}
+.kit-zone--light.is-taken:not([data-text]) { background: #f3f4f6; border-radius: 6% / 10%; }
+.kit-zone--light.is-taken img { max-height: 80%; }
+.kit-zone--decal.is-taken::before { inset: -7px; }
+
+.kit-turn {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: min(74%, 21rem);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  color: #33415e;
+  font: 600 0.78rem/1 'Manrope', system-ui, sans-serif;
+}
+.kit-turn[hidden] { display: none; }
+.kit-turn input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+}
+.kit-turn input::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(18, 32, 60, 0.25);
+}
+.kit-turn input::-moz-range-track {
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(18, 32, 60, 0.25);
+}
+.kit-turn input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -10.5px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #12203c;
+  box-shadow: 0 1px 4px rgba(18, 32, 60, 0.4);
+}
+.kit-turn input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #12203c;
+  box-shadow: 0 1px 4px rgba(18, 32, 60, 0.4);
+}
+.kit-turn input:focus-visible { outline: 2px solid #12203c; outline-offset: 2px; border-radius: 6px; }
+
 /* Spelarnummer på ryggen, bara för att bilden ska likna den riktiga tröjan */
 .kit-number {
   position: absolute;

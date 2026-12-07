@@ -235,7 +235,6 @@ section{padding:var(--section-pad) 1.4rem}
                 <!-- Sano Marin sitter i en båge över axlarna, ovanför numret, precis som på matchtröjan -->
                 <button type="button" class="kit-zone is-taken" data-pos="pos_D" style="left:23%;top:13.5%;width:54%;height:12.5%"><img src="assets/kit/sano-marin-rygg.webp" alt=""></button>
                 <span class="kit-number" aria-hidden="true" style="left:25%;top:29%;width:50%;height:31%">43</span>
-                <button type="button" class="kit-zone is-taken" data-pos="pos_D" style="left:35%;top:66%;width:30%;height:7%"><img src="assets/logos/nivabyggen.png" alt=""></button>
               </figure>
 
               <figure class="kit-view" data-view="byxor-fram" style="--ar: 921 / 1100" hidden>
@@ -251,14 +250,21 @@ section{padding:var(--section-pad) 1.4rem}
                 <button type="button" class="kit-zone is-free" data-pos="pos_B" style="left:57.5%;top:64.5%;width:33%;height:15%"></button>
               </figure>
 
-              <figure class="kit-view" data-view="hjalm" style="--ar: 845 / 1100" hidden>
-                <img src="assets/kit/hjalm.webp" alt="Hjälmen framifrån" width="845" height="1100" loading="lazy" decoding="async">
-                <button type="button" class="kit-zone is-taken" data-pos="pos_Panna" style="left:37%;top:23%;width:26%;height:6.5%"><img src="assets/logos/suhl-white.png" alt=""></button>
-                <button type="button" class="kit-zone is-taken" data-pos="pos_Sida" style="left:21%;top:15%;width:17%;height:5.5%"><img src="assets/logos/horda-stans.png" alt=""></button>
-                <button type="button" class="kit-zone is-taken" data-pos="pos_Sida" style="left:62%;top:15%;width:17%;height:5.5%"><img src="assets/logos/horda-stans.png" alt=""></button>
+              <!-- Hjälmen går att vrida. Bildrutorna ligger i assets/kit/hjalm/ och
+                   märkena följer hjälmen (se "Vridbar hjälm" i kit-zones.js). -->
+              <figure class="kit-view kit-view--turn" data-view="hjalm" style="--ar: 680 / 711" hidden>
+                <img src="assets/kit/hjalm/035.webp" alt="Matchhjälmen, går att vrida" width="680" height="711" loading="lazy" decoding="async">
+                <canvas class="kit-turn-canvas" width="680" height="711" aria-hidden="true"></canvas>
+                <button type="button" class="kit-zone kit-zone--decal kit-zone--light is-taken" data-pos="pos_Panna" data-mark="panna" style="width:17%;height:10.2%"><img src="assets/kit/ey-dekal.webp" alt=""></button>
+                <button type="button" class="kit-zone kit-zone--decal is-taken" data-pos="pos_Sida" data-mark="hoger" style="width:30%;height:9.7%"><img src="assets/logos/horda-stans.png" alt=""></button>
+                <button type="button" class="kit-zone kit-zone--decal is-taken" data-pos="pos_Sida" data-mark="vanster" style="width:30%;height:9.7%"><img src="assets/logos/horda-stans.png" alt=""></button>
               </figure>
 
             </div>
+            <label class="kit-turn" hidden>
+              <span>Vrid hjälmen</span>
+              <input type="range" id="kit-turn" min="-110" max="110" step="5" value="35" aria-label="Vrid hjälmen">
+            </label>
           </div>
 
           <!-- Visar den plats man pekar på eller har valt -->
@@ -287,7 +293,7 @@ section{padding:var(--section-pad) 1.4rem}
         <ul>
           <li><button type="button" class="kit-row" data-pos="pos_F" data-view="troja-fram"><span class="kit-letter">F</span><span class="kit-name">Bröst</span><span class="kit-price">15 000 kr</span><span class="kit-status">sejfa</span></button></li>
           <li><button type="button" class="kit-row" data-pos="pos_E" data-view="troja-fram"><span class="kit-letter">E</span><span class="kit-name">Bröst sida</span><span class="kit-price">10 000 kr</span><span class="kit-status">Joluca</span></button></li>
-          <li><button type="button" class="kit-row" data-pos="pos_D" data-view="troja-bak"><span class="kit-letter">D</span><span class="kit-name">Rygg</span><span class="kit-price">15 000 kr</span><span class="kit-status">Sano Marin, Nivåbyggen</span></button></li>
+          <li><button type="button" class="kit-row" data-pos="pos_D" data-view="troja-bak"><span class="kit-letter">D</span><span class="kit-name">Rygg</span><span class="kit-price">15 000 kr</span><span class="kit-status">Sano Marin</span></button></li>
           <li><button type="button" class="kit-row is-free" data-pos="pos_C" data-view="troja-fram"><span class="kit-letter">C</span><span class="kit-name">Mage</span><span class="kit-price">10 000 kr</span><span class="kit-status">Ledig</span></button></li>
           <li><button type="button" class="kit-row is-free" data-pos="pos_X" data-view="troja-fram"><span class="kit-letter">X</span><span class="kit-name">Axlar</span><span class="kit-price">8 000 kr</span><span class="kit-status">Ledig</span></button></li>
           <li><button type="button" class="kit-row is-free" data-pos="pos_H" data-view="troja-fram"><span class="kit-letter">H</span><span class="kit-name">Armar</span><span class="kit-price">8 000 kr</span><span class="kit-status">Ledig</span></button></li>
